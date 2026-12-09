@@ -1019,7 +1019,7 @@ def _woo_store(w: dict, ophaler: "Ophaler") -> dict:
                 prijs = int(prijzen.get("price")) / 10 ** int(prijzen.get("currency_minor_unit", 2))
             except (TypeError, ValueError):
                 continue
-            if not prijs or (prijzen.get("currency_code") and prijzen["currency_code"] != "EUR"):
+            if not prijs or (prijzen.get("currency_code") and prijzen["currency_code"] != (w.get("valuta") or "EUR").upper()):
                 continue
             categorie = " ".join([c.get("name", "") for c in pr.get("categories", [])] + [w.get("categorie_extra", "")])
             basis_titel, kleur = _splits_titel(naam)
@@ -1078,7 +1078,38 @@ def _zoek_urls(w: dict, ophaler: "Ophaler") -> list[str]:
     return list(gezien)[: w.get("max_paginas", 400)]
 
 
+_KOERSEN: dict[str, float] = {}
+
+
+def wisselkoers(valuta: str) -> float:
+    """Actuele koers van 1 <valuta> in euro (ECB-referentiekoers via frankfurter.dev), één keer per run opgehaald."""
+    valuta = valuta.upper()
+    if valuta == "EUR":
+        return 1.0
+    if valuta not in _KOERSEN:
+        url = f"https://api.frankfurter.dev/v1/latest?base={valuta}&symbols=EUR"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            koers = float(json.loads(r.read().decode("utf-8"))["rates"]["EUR"])
+        if not 0.1 < koers < 10:
+            raise ValueError(f"onwaarschijnlijke koers {koers} voor {valuta}")
+        _KOERSEN[valuta] = koers
+    return _KOERSEN[valuta]
+
+
 def lees_catalogus(w: dict, ophaler: "Ophaler") -> tuple[dict, str]:
+    """Geeft (index, samenvatting) terug; winkels met w["valuta"] (bv. "USD") worden tegen de actuele koers naar euro omgerekend."""
+    index, tekst = _lees_catalogus(w, ophaler)
+    valuta = (w.get("valuta") or "EUR").upper()
+    if valuta != "EUR":
+        koers = wisselkoers(valuta)  # lukt dit niet, dan faalt alleen deze winkel (geen verkeerde prijzen)
+        for a in {id(a): a for a in index.values()}.values():
+            a["price"] = round(a["price"] * koers, 2)
+        tekst += f", omgerekend van {valuta} (1 {valuta} = € {koers:.4f})"
+    return index, tekst
+
+
+def _lees_catalogus(w: dict, ophaler: "Ophaler") -> tuple[dict, str]:
     """Geeft (index, samenvatting) terug voor een winkel van type "catalogus"."""
     methode = w.get("methode")
     if methode == "woo_store":

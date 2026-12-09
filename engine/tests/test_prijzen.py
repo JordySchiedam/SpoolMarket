@@ -486,6 +486,22 @@ class TestPriceSpecification(unittest.TestCase):
         for oud, nieuw in casos.items():
             self.assertEqual(pz.korte_naam(oud), nieuw, oud)
 
+class TestValuta(unittest.TestCase):
+    def test_omrekenen_naar_euro(self):
+        a = {"price": 20.0, "title": "x"}
+        orig_lees, orig_koers = pz._lees_catalogus, pz.wisselkoers
+        pz._lees_catalogus = lambda w, o: ({"id:1": a, "sleutel:x": a}, "1 producten")
+        pz.wisselkoers = lambda v: 0.9
+        try:
+            _, tekst = pz.lees_catalogus({"valuta": "USD"}, None)
+        finally:
+            pz._lees_catalogus, pz.wisselkoers = orig_lees, orig_koers
+        self.assertEqual(a["price"], 18.0)  # één keer omgerekend, ook al staat de aanbieding onder twee sleutels
+        self.assertIn("USD", tekst)
+
+    def test_euro_blijft_gelijk(self):
+        self.assertEqual(pz.wisselkoers("EUR"), 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()
