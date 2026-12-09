@@ -791,5 +791,29 @@
       "bron": "Joybuy Benelux verzendbeleid: € 3,99, gratis vanaf € 29 (beleid geldt voor de Benelux)",
       "zeker": false
     }
+  },
+  "azurefilm": {
+    "naam": "AzureFilm",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "woo_store",
+    "affiliate": false,
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "url": "https://azurefilm.com",
+    "max_paginas": 10,
+    "merk": "AzureFilm",
+    "standaard_gewicht": 1000,
+    "titel_uitsluiten": "printer|dryer|droger|master spool|merch|bundle|nozzle|sample",
+    "verzending": 8.9,
+    "gratis_vanaf": 100,
+    "land": "SI",
+    "_opmerking": "Sloveense fabrikant met eigen webshop (WooCommerce, Store API, prijzen in euro). Verzending naar Nederland en België € 8,90, gratis vanaf € 100, volgens de verzendpagina (9 dec 2026). Levertijd is een schatting."
   }
 }

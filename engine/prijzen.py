@@ -1023,12 +1023,23 @@ def _woo_store(w: dict, ophaler: "Ophaler") -> dict:
                 continue
             categorie = " ".join([c.get("name", "") for c in pr.get("categories", [])] + [w.get("categorie_extra", "")])
             basis_titel, kleur = _splits_titel(naam)
+            titel = naam
+            if not _gewicht_gram(titel):  # gewicht uit het kenmerk "Filament weight: 1 kg", anders de standaard van de winkel
+                for kenmerk in pr.get("attributes") or []:
+                    if re.search(r"weight|gewicht", kenmerk.get("name", ""), re.I):
+                        for term in kenmerk.get("terms") or []:
+                            if _gewicht_gram(term.get("name", "")):
+                                titel += f" {term['name']}"
+                                break
+                        break
+                if not _gewicht_gram(titel) and w.get("standaard_gewicht"):
+                    titel += f" {w['standaard_gewicht']}g"
             _aanbod(index, {
                 "price": round(prijs, 2),
                 "stock": bool(pr.get("is_in_stock", True)),
                 "url": pr.get("permalink") or basis,
                 "ship": None,
-                "title": naam,
+                "title": titel,
                 "ean": "",
                 "feed_id": str(pr.get("sku") or pr.get("id")),
                 "brand": w.get("merk", ""),
