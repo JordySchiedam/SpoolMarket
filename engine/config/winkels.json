@@ -252,7 +252,7 @@
     "url_filter": "/products/[^/?]*(pla|petg|tpu|abs|asa|pet-|pa6|paht|pc|filament|support)",
     "url_uitsluiten": "/(en|de|fr|it|es|pl|nl)-?[a-z]*/products/|sample|bundle|kit",
     "bulk": {
-      "label": "4+ rollen vanaf € 15,99",
+      "label": "4+ spools from € 15.99",
       "pagina": "https://eu.store.bambulab.com/pages/bambu-filament",
       "los": {
         "spoel": 25.99,
@@ -296,7 +296,7 @@
     "_affiliate_opmerking": "Impact-deeplink staat klaar maar uit: adblockers blokkeren sjv.io, waardoor klikken niet aankomen, en de commissie is maar 1%. Sjabloon: https://snapmaker.sjv.io/c/8381885/4128315/16240?u={url}",
     "url": "https://eu.snapmaker.com",
     "bulk": {
-      "label": "2+ rollen 20%, 4+ 30%, 6+ 35%, 10+ 43% korting",
+      "label": "2+ spools 20%, 4+ 30%, 6+ 35%, 10+ 43% off",
       "pagina": "https://eu.snapmaker.com/collections/filament-bulk-sale",
       "producten": "^(snapspeed pla|matte pla|silk pla|silk dual-color pla|petg hf|petg translucent|petg-cf|pla-cf|pla translucent|pla glow|pla rainbow|wood pla|abs|asa|tpu 90a|tpu 95a hf|peba[^–-]*|support for pla)( [–-] |$)",
       "gecontroleerd": "2026-12-07",
@@ -767,14 +767,14 @@
       "omschrijving": "description"
     },
     "bulk": {
-      "label": "8 bestellen, 6 betalen (25% korting)",
+      "label": "Order 8, pay for 6 (25% off)",
       "pagina": "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3163478&ued=https%3A%2F%2Fwww.joybuy.nl%2Fs-for-addon%3Ftype%3D0%26promotionId%3D80012873948%26skuId%3D10323368",
       "gecontroleerd": "2026-12-08",
       "staffel": [
         {
           "vanaf": 8,
           "korting": 25,
-          "naam": "8 voor 6"
+          "naam": "8 for 6"
         }
       ]
     },
