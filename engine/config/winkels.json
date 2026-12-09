@@ -1,4 +1,31 @@
 {
+  "amazon": {
+    "naam": "Amazon.nl",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "schatting"
+    },
+    "type": "handmatig",
+    "affiliate": true,
+    "affiliate_sjabloon": "{url_raw}?tag={tag}",
+    "affiliate_env": {
+      "tag": "AMAZON_TAG"
+    },
+    "max_dagen_handmatig": 1,
+    "verzending": 3.99,
+    "gratis_vanaf": 20,
+    "_opmerking": "Niet scrapen. Prijzen handmatig of later via de Amazon-API. Verzendkosten controleren.",
+    "land": "NL",
+    "be": {
+      "verzending": 2.99,
+      "gratis_vanaf": 20,
+      "bron": "Amazon.nl naar België: gratis vanaf € 20, anders € 2,99 (bstore.nl, overzicht Amazon-leveringen)",
+      "zeker": true
+    }
+  },
   "3djake": {
     "naam": "3DJake",
     "levertijd": {
@@ -42,6 +69,171 @@
       "bron": "3djake.be: gratis standaardverzending vanaf € 54,90, anders € 6,90",
       "zeker": true
     }
+  },
+  "fepshop": {
+    "naam": "FEPshop",
+    "type": "feed",
+    "affiliate": true,
+    "actief": false,
+    "feed_env": "DAISYCON_FEPSHOP_FEED_URL",
+    "feed_is_affiliate": true,
+    "kolommen": {
+      "ean": "ean",
+      "id": "sku",
+      "naam": "title",
+      "prijs": "price",
+      "voorraad": "in_stock",
+      "url": "link",
+      "verzending": "delivery_costs",
+      "merk": "brand",
+      "kleur": "color",
+      "categorie": "category"
+    },
+    "verzending": 4.95,
+    "gratis_vanaf": 50,
+    "_opmerking": "Zet actief op true na goedkeuring. Kolomnamen controleren in de Daisycon-feed.",
+    "auto_catalogus": true,
+    "land": "NL"
+  },
+  "123-3d": {
+    "naam": "123-3D",
+    "levertijd": {
+      "dagen": [
+        1,
+        1
+      ],
+      "bron": "winkel"
+    },
+    "type": "html",
+    "affiliate": false,
+    "verzending": 5.95,
+    "gratis_vanaf": null,
+    "_opmerking": "Verzendkosten controleren. Verzending NL en BE: € 5,95 t/m € 50, € 4,95 daarboven, nooit gratis (123-3d.nl/page/info_levering.html, 7 dec 2026).",
+    "land": "NL",
+    "be": {
+      "verzending": 5.95,
+      "gratis_vanaf": null,
+      "bron": "123-3d.nl/page/info_levering.html: België € 5,95 t/m € 50, € 4,95 daarboven (hier € 5,95 aangehouden)",
+      "zeker": true
+    }
+  },
+  "makerpoint": {
+    "naam": "MakerPoint",
+    "type": "html",
+    "affiliate": false,
+    "verzending": 5.95,
+    "gratis_vanaf": 75,
+    "_opmerking": "Verzendkosten controleren.",
+    "land": "NL",
+    "be": {
+      "verzending": 12.1,
+      "gratis_vanaf": null,
+      "bron": "makerpoint.nl klantenservice: België € 10 excl. btw (€ 12,10 incl.) tot 23 kg",
+      "zeker": true
+    }
+  },
+  "3dfilamentshop": {
+    "naam": "3D Filamentshop",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://www.3dfilamentshop.nl/sitemap.xml",
+    "url_filter": "3dfilamentshop\\.nl/[a-z0-9-]*filament/[^/]+$",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "verzending": 6.95,
+    "gratis_vanaf": null,
+    "_opmerking": "Productpagina's met JSON-LD (incl. EAN). Verzending €6,95 staat in hun eigen productdata; een gratis-drempel is niet bekend.",
+    "land": "NL",
+    "be": {
+      "verzending": 6.95,
+      "gratis_vanaf": 99,
+      "bron": "Belgische klanten via 3dfanshop.be: gratis vanaf € 99; tarief daaronder niet gevonden (schatting)",
+      "zeker": false
+    }
+  },
+  "tm3d": {
+    "naam": "TM3D",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "affiliate": false,
+    "url": "https://tm3dfilament.nl",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "verzending": 5.95,
+    "gratis_vanaf": null,
+    "_opmerking": "Verzendkosten onder de drempel niet gevonden; dit is een schatting, controleren bij een bestelling.",
+    "land": "NL",
+    "be": {
+      "verzending": 4.95,
+      "gratis_vanaf": 99,
+      "bron": "tm3dfilament.com: € 4,95 (0,5–9,5 kg), gratis vanaf € 99; land niet vermeld (schatting)",
+      "zeker": false
+    }
+  },
+  "filamentz": {
+    "naam": "Filamentz",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "affiliate": false,
+    "url": "https://filamentz.nl",
+    "auto_catalogus": true,
+    "verzending": 5.95,
+    "gratis_vanaf": 75,
+    "_opmerking": "Verzending NL €5,95, gratis vanaf €75 (filamentz.nl/pages/levertijd-verzendkosten).",
+    "land": "NL",
+    "be": {
+      "verzending": 6.95,
+      "gratis_vanaf": 150,
+      "bron": "filamentz.nl/pages/levertijd-verzendkosten: België € 6,95, gratis vanaf € 150",
+      "zeker": true
+    }
+  },
+  "discountoffice": {
+    "naam": "DiscountOffice",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "categorie",
+    "affiliate": false,
+    "paginas": [
+      "https://discountoffice.nl/g/pla-filamenten/",
+      "https://discountoffice.nl/g/pla-filamenten-overig/",
+      "https://discountoffice.nl/g/petg-filamenten/",
+      "https://discountoffice.nl/g/abs-filamenten/"
+    ],
+    "auto_catalogus": true,
+    "verzending": 6.29,
+    "gratis_vanaf": null,
+    "_opmerking": "Vaste order- en verzendkosten €6,29 incl. btw per bestelling (discountoffice.nl/verzendkosten). JSON-LD-prijzen zijn incl. btw. Levert niet naar België: Belgische klanten bestellen bij het aparte DiscountOffice.be.",
+    "land": "NL",
+    "be": false
   },
   "bambulab-eu": {
     "naam": "Bambu Lab EU",
@@ -158,6 +350,89 @@
     "gratis_vanaf": 99,
     "_opmerking": "Gratis verzending vanaf €99 (store.creality.com/eu). Varianten hebben geen kleurnaam in de data: één regel per product met de laagste prijs. Verzendkosten onder de drempel niet gevonden; dit is een schatting, controleren bij een bestelling.",
     "land": "EU"
+  },
+  "bol": {
+    "naam": "bol",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "bol",
+    "max_prijs_per_kg": 120,
+    "affiliate": true,
+    "client_id_env": "BOL_CLIENT_ID",
+    "secret_env": "BOL_CLIENT_SECRET",
+    "zoektermen": [
+      "pla filament 1.75",
+      "petg filament 1.75",
+      "tpu filament",
+      "abs filament",
+      "asa filament",
+      "silk pla filament",
+      "mat pla filament",
+      "pla+ filament"
+    ],
+    "max_paginas": 6,
+    "auto_catalogus": true,
+    "affiliate_sjabloon": "https://partner.bol.com/click/click?p=2&t=url&s={site}&f=TXL&url={url}&name=Spoelprijs",
+    "affiliate_env": {
+      "site": "BOL_SITE_ID"
+    },
+    "verzending": 2.99,
+    "gratis_vanaf": 25,
+    "_opmerking": "Marketing Catalog API van bol (geen scraping). Secrets: BOL_CLIENT_ID, BOL_CLIENT_SECRET, BOL_SITE_ID. Verzending: schatting (gratis vanaf €25 bij bol zelf; partners kunnen afwijken).",
+    "land": "NL",
+    "be": {
+      "verzending": 2.99,
+      "gratis_vanaf": 25,
+      "bron": "bol.com/be: gratis vanaf € 25, anders € 2,99 (bij bol zelf)",
+      "zeker": true
+    }
+  },
+  "coolblue": {
+    "naam": "Coolblue",
+    "levertijd": {
+      "dagen": [
+        1,
+        1
+      ],
+      "bron": "schatting"
+    },
+    "type": "feed",
+    "affiliate": true,
+    "feed_env": "AWIN_COOLBLUE_FEED_URL",
+    "feed_is_affiliate": true,
+    "kolommen": {
+      "ean": "ean",
+      "id": "merchant_product_id",
+      "naam": "product_name",
+      "prijs": "search_price",
+      "voorraad": "in_stock",
+      "url": "aw_deep_link",
+      "verzending": "delivery_cost",
+      "merk": "brand_name",
+      "kleur": "colour",
+      "categorie": "merchant_category",
+      "valuta": "currency",
+      "omschrijving": "description"
+    },
+    "verzending": 0,
+    "gratis_vanaf": 0,
+    "auto_catalogus": true,
+    "auto_max": 400,
+    "_opmerking": "Awin-adverteerder 85161 (Coolblue NL), volledige NL-feed. Normale verzending is altijd gratis (algemene voorwaarden Coolblue). Coolblue zet het gewicht niet in de feed; zonder gewicht in titel/omschrijving wordt 1 kg aangenomen.",
+    "standaard_gewicht": 1000,
+    "land": "NL",
+    "be": {
+      "verzending": 0,
+      "gratis_vanaf": 0,
+      "bron": "Coolblue België: gratis bezorging",
+      "zeker": false
+    }
   },
   "esun-eu": {
     "naam": "eSUN",
@@ -435,5 +710,86 @@
     "gratis_vanaf": null,
     "_opmerking": "Officiële Fillamentum-webshop (Tsjechië), Shopify, EUR. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
     "land": "CZ"
+  },
+  "nozzlelab": {
+    "naam": "NozzleLab",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "woo_store",
+    "affiliate": false,
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "verzending": 7.5,
+    "gratis_vanaf": 75,
+    "land": "NL",
+    "_opmerking": "Nederlandse webshop (Den Haag, december 2026), WooCommerce. Gelezen via de Store API (/wp-json/wc/store/v1/products, 100 per verzoek, prijs incl. btw). Verzending € 7,50, gratis vanaf € 75 (NL en BE), volgens de productpagina (6 dec 2026).",
+    "url": "https://nozzlelab.eu",
+    "max_paginas": 30,
+    "titel_uitsluiten": "resin|nozzle|bundle|sample",
+    "be": {
+      "verzending": 7.5,
+      "gratis_vanaf": 75,
+      "bron": "nozzlelab.eu productpagina: € 7,50, gratis vanaf € 75 voor Nederland en België",
+      "zeker": true
+    }
+  },
+  "joybuy": {
+    "naam": "Joybuy",
+    "levertijd": {
+      "dagen": [
+        2,
+        4
+      ],
+      "bron": "winkel"
+    },
+    "type": "feed",
+    "affiliate": true,
+    "feed_env": "AWIN_JOYBUY_FEED_URL",
+    "feed_is_affiliate": true,
+    "kolommen": {
+      "ean": "gtin",
+      "id": "id",
+      "naam": "title",
+      "prijs": "price",
+      "prijs_actie": "sale_price",
+      "prijs_actie_datum": "sale_price_effective_date",
+      "voorraad": "availability",
+      "url": "aw_deep_link",
+      "merk": "brand",
+      "kleur": "color",
+      "categorie": "google_product_category",
+      "omschrijving": "description"
+    },
+    "bulk": {
+      "label": "8 bestellen, 6 betalen (25% korting)",
+      "pagina": "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3163478&ued=https%3A%2F%2Fwww.joybuy.nl%2Fs-for-addon%3Ftype%3D0%26promotionId%3D80012873948%26skuId%3D10323368",
+      "gecontroleerd": "2026-12-08",
+      "staffel": [
+        {
+          "vanaf": 8,
+          "korting": 25,
+          "naam": "8 voor 6"
+        }
+      ]
+    },
+    "verzending": 3.99,
+    "gratis_vanaf": 29,
+    "naam_opschonen": true,
+    "auto_catalogus": true,
+    "auto_max": 400,
+    "land": "NL",
+    "_opmerking": "Joybuy BNL (Awin-programma 123930, goedgekeurd 8 dec 2026), nieuwe Google-feed F4272 (NL). De oude scraper werd geblokkeerd (0 aanbiedingen). Verzending € 3,99, gratis vanaf € 29 (klantenservice Joybuy, 7 dec 2026); de verzendkolom van de feed is niet gebruikt, omdat die per product afwijkt van dit beleid. Prijs is de actieprijs (sale_price) als die er is. Levertijd uit de feed: 1-2 dagen verwerking plus 1-2 dagen transport. Filament staat in de feed onder categorie 3D Printers, samen met printers en resin; herken_filament filtert die eruit.",
+    "be": {
+      "verzending": 3.99,
+      "gratis_vanaf": 29,
+      "bron": "Joybuy Benelux verzendbeleid: € 3,99, gratis vanaf € 29 (beleid geldt voor de Benelux)",
+      "zeker": false
+    }
   }
 }

@@ -27,6 +27,16 @@ jobs:
         run: python -m unittest discover -s engine/tests
 
       - name: Prijzen ophalen
+        env:
+          AWIN_3DJAKE_FEED_URL: ${{ secrets.AWIN_3DJAKE_FEED_URL }}
+          AWIN_CREALITY_FEED_URL: ${{ secrets.AWIN_CREALITY_FEED_URL }}
+          DAISYCON_FEPSHOP_FEED_URL: ${{ secrets.DAISYCON_FEPSHOP_FEED_URL }}
+          AMAZON_TAG: ${{ secrets.AMAZON_TAG }}
+          AWIN_COOLBLUE_FEED_URL: ${{ secrets.AWIN_COOLBLUE_FEED_URL }}
+          AWIN_JOYBUY_FEED_URL: ${{ secrets.AWIN_JOYBUY_FEED_URL }}
+          BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
+          BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
+          BOL_SITE_ID: ${{ secrets.BOL_SITE_ID }}
         run: python engine/prijzen.py
 
       - name: Opslaan als er iets veranderd is
