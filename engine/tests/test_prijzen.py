@@ -502,6 +502,28 @@ class TestValuta(unittest.TestCase):
     def test_euro_blijft_gelijk(self):
         self.assertEqual(pz.wisselkoers("EUR"), 1.0)
 
+class TestExtrudr(unittest.TestCase):
+    def test_varianten_uit_ingebed_json(self):
+        def var(n, q, sku, pr):
+            return ('{"id":"UHJvZHVjdFZhcmlhbnQ6X","name":"%s","quantityAvailable":%d,"sku":"%s",'
+                    '"pricing":{"price":{"currency":"EUR","gross":{"currency":"EUR","amount":%s}}}}' % (n, q, sku, pr))
+        payload = "[" + ",".join([var("PLA Basic white 1.75 mm 1 kg", 5, "9010241060016", "24.78"),
+                                  var("PETG black 1.75 mm 1 kg", 0, "9010241070015", "24.78")]) + "]"
+        html = '<script>self.__next_f.push([1,"' + payload.replace('"', '\\"') + '"])</script>'
+        sitemap = "<loc>https://extrudr.com/en/de/products/pla-basic/</loc><loc>https://extrudr.com/en/de/products/petg/</loc>"
+
+        class O:
+            def haal(self, u, robots=True):
+                return (sitemap if "sitemap" in u else html).encode()
+        w = {"url": "https://extrudr.com/en/de/products", "pagina": "https://extrudr.com/en/de/products/pla-basic/",
+             "sitemap": "https://extrudr.com/sitemap.xml", "slug_patroon": r"extrudr\.com/en/de/products/([^/<]+)/<",
+             "categorie_extra": "filament"}
+        idx = pz._extrudr(w, O())
+        a = idx["sleutel:extrudr|plabasic|wit|1000"]
+        self.assertEqual((a["price"], a["stock"], a["ean"]), (24.78, True, "9010241060016"))
+        self.assertEqual(idx["sleutel:extrudr|petg|zwart|1000"]["url"], "https://extrudr.com/en/de/products/petg/")
+        self.assertFalse(idx["sleutel:extrudr|petg|zwart|1000"]["stock"])
+
 
 if __name__ == "__main__":
     unittest.main()

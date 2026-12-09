@@ -1053,6 +1053,41 @@ def _woo_store(w: dict, ophaler: "Ophaler") -> dict:
     return index
 
 
+def _extrudr(w: dict, ophaler: "Ophaler") -> dict:
+    """Extrudr (Next.js + Saleor): elke productpagina bevat de varianten van de hele winkel als ingebed JSON
+    (naam, sku = EAN, voorraad, brutoprijs). Eén pagina lezen is genoeg; de link per variant komt uit de sitemap."""
+    html = ophaler.haal(w["pagina"]).decode("utf-8", "replace")
+    tekst = html.replace('\\\\"', '"').replace('\\"', '"')
+    slugs: list[str] = []
+    try:
+        sitemap = ophaler.haal(w["sitemap"]).decode("utf-8", "replace")
+        slugs = sorted({m for m in re.findall(w["slug_patroon"], sitemap)}, key=len, reverse=True)
+    except Exception:  # noqa: BLE001
+        pass
+    basis = w["url"].rstrip("/")
+    index: dict[str, dict] = {}
+    for stuk in tekst.split('{"id":"UHJvZHVjdFZhcmlhbnQ6')[1:]:
+        naam = re.match(r'[^"]*","name":"([^"]*)"', stuk)
+        prijs = re.search(r'"gross":\{"currency":"EUR","amount":([\d.]+)', stuk)
+        if not naam or not prijs:
+            continue
+        naam = html_lib.unescape(naam.group(1))
+        sku = (re.search(r'"sku":"([^"]*)"', stuk) or [None, ""])[1]
+        voorraad = re.search(r'"quantityAvailable":(-?\d+)', stuk)
+        woorden = re.sub(r"[^a-z0-9]+", "-", naam.lower()).strip("-")
+        slug = next((sl for sl in slugs if woorden == sl or woorden.startswith(sl + "-")), "")
+        url = f"{basis}/{slug}/" if slug else w["pagina"]
+        _aanbod(index, {
+            "price": float(prijs.group(1)), "stock": bool(voorraad and int(voorraad.group(1)) > 0),
+            "url": url, "ship": None, "title": f"Extrudr {naam}" if "extrudr" not in naam.lower() else naam,
+            "ean": sku if re.fullmatch(r"\d{8,14}", sku) else "", "feed_id": sku or woorden,
+            "brand": "Extrudr", "kleur": "", "categorie": w.get("categorie_extra", ""), "max_kg": w.get("max_prijs_per_kg"),
+        })
+    if not index:
+        raise ValueError("geen Extrudr-varianten in de pagina gevonden")
+    return index
+
+
 def _zoek_urls(w: dict, ophaler: "Ophaler") -> list[str]:
     """Productlinks uit de zoekresultaten van een winkel (voor winkels zonder feed of sitemap).
     w["zoekpaginas"]: URL's met {pagina}; w["link_patroon"]: regex voor productpaden;
@@ -1115,6 +1150,9 @@ def _lees_catalogus(w: dict, ophaler: "Ophaler") -> tuple[dict, str]:
     if methode == "woo_store":
         index = _woo_store(w, ophaler)
         return index, f"{len({id(a) for a in index.values()})} producten (WooCommerce Store API)"
+    if methode == "extrudr":
+        index = _extrudr(w, ophaler)
+        return index, f"{len({id(a) for a in index.values()})} varianten (Extrudr-pagina)"
     if methode == "bol":
         index = _bol(w, ophaler)
         return index, f"{len({id(a) for a in index.values()})} producten (bol API)"

@@ -675,18 +675,19 @@
       "bron": "schatting"
     },
     "type": "catalogus",
-    "methode": "sitemap",
+    "methode": "extrudr",
     "affiliate": false,
-    "sitemap": "https://extrudr.com/sitemap.xml",
-    "url_filter": "extrudr\\.com/en/de/products/[^/]+/$",
     "merk": "Extrudr",
     "categorie_extra": "filament",
     "auto_catalogus": true,
-    "max_paginas": 80,
     "verzending": 9.9,
     "gratis_vanaf": null,
-    "_opmerking": "Officiële Extrudr-webshop (Oostenrijk), Duitse prijzen (/en/de/), JSON-LD met EAN per variant. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
-    "land": "AT"
+    "_opmerking": "Officiële Extrudr-webshop (Oostenrijk), Duitse prijzen incl. btw (/en/de/). De winkel is sinds december 2026 een Next.js/Saleor-site zonder JSON-LD; elke productpagina bevat alle varianten (naam, EAN, voorraad, prijs) als ingebed JSON. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "AT",
+    "url": "https://extrudr.com/en/de/products",
+    "pagina": "https://extrudr.com/en/de/products/pla-basic/",
+    "sitemap": "https://extrudr.com/sitemap.xml",
+    "slug_patroon": "extrudr\\.com/en/de/products/([^/<]+)/<"
   },
   "fillamentum": {
     "naam": "Fillamentum",
