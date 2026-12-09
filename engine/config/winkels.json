@@ -678,14 +678,14 @@
     "methode": "sitemap",
     "affiliate": false,
     "sitemap": "https://extrudr.com/sitemap.xml",
-    "url_filter": "extrudr\\.com/en/de/products/[^/]+/$",
+    "url_filter": "extrudr\\.com/en/nl/products/[^/]+/$",
     "merk": "Extrudr",
     "categorie_extra": "filament",
     "auto_catalogus": true,
     "max_paginas": 80,
     "verzending": 9.9,
     "gratis_vanaf": null,
-    "_opmerking": "Officiële Extrudr-webshop (Oostenrijk), Duitse prijzen (/en/de/), JSON-LD met EAN per variant. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "_opmerking": "Officiële Extrudr-webshop (Oostenrijk), Nederlandse prijzen incl. btw (/en/nl/), JSON-LD met EAN per variant. De Duitse pagina's (/en/de/) hebben sinds december 2026 geen JSON-LD meer, de Nederlandse en Oostenrijkse wel. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
     "land": "AT"
   },
   "fillamentum": {
