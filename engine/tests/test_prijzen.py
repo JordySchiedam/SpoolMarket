@@ -502,6 +502,15 @@ class TestValuta(unittest.TestCase):
     def test_euro_blijft_gelijk(self):
         self.assertEqual(pz.wisselkoers("EUR"), 1.0)
 
+class TestLanden(unittest.TestCase):
+    def test_landen_en_oud_be_veld(self):
+        uit = pz.landen_van({"be": {"verzending": 6.9, "gratis_vanaf": 54.9},
+                             "landen": {"de": {"verzending": 4.95, "gratis_vanaf": 49, "zeker": False}, "US": False}})
+        self.assertEqual(uit["BE"], {"ship": 6.9, "freeFrom": 54.9, "zeker": True})
+        self.assertEqual(uit["DE"]["zeker"], False)
+        self.assertIsNone(uit["US"])
+        self.assertEqual(pz.landen_van({"verzending": 5}), {})
+
 
 if __name__ == "__main__":
     unittest.main()

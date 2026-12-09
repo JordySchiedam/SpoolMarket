@@ -1078,6 +1078,40 @@ def _zoek_urls(w: dict, ophaler: "Ophaler") -> list[str]:
     return list(gezien)[: w.get("max_paginas", 400)]
 
 
+def landen_van(w: dict) -> dict:
+    """Verzending per bestemmingsland uit winkels.json: w["landen"] = {"DE": {verzending, gratis_vanaf, zeker}, "US": false, ...}
+    (False = levert niet). Het oude veld w["be"] telt mee als land BE."""
+    bron = dict(w.get("landen") or {})
+    if "be" in w and "BE" not in bron:
+        bron["BE"] = w["be"]
+    uit: dict = {}
+    for land, t in bron.items():
+        if t is False or t is None:
+            uit[land.upper()] = None
+        elif isinstance(t, dict):
+            uit[land.upper()] = {"ship": t.get("verzending", 0), "freeFrom": t.get("gratis_vanaf"), "zeker": bool(t.get("zeker", True))}
+    return uit
+
+
+WEERGAVE_VALUTA = ("USD", "GBP", "CAD", "AUD", "CHF", "SEK", "DKK", "PLN", "CZK", "NOK")
+
+
+def koersen_weergave(vorige: dict | None = None) -> dict:
+    """Koers van 1 euro in andere valuta's (ECB via frankfurter.dev), alleen om prijzen op de site in de eigen valuta te tonen.
+    Lukt het ophalen niet, dan blijven de koersen van de vorige run staan."""
+    try:
+        url = f"https://api.frankfurter.dev/v1/latest?base=EUR&symbols={','.join(WEERGAVE_VALUTA)}"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        koersen = {k: round(float(v), 5) for k, v in (data.get("rates") or {}).items() if k in WEERGAVE_VALUTA and 0 < float(v) < 1000}
+        if koersen:
+            return {"datum": data.get("date", ""), **{k: koersen[k] for k in WEERGAVE_VALUTA if k in koersen}}
+    except Exception:  # noqa: BLE001
+        pass
+    return vorige or {}
+
+
 _KOERSEN: dict[str, float] = {}
 
 
@@ -1354,14 +1388,17 @@ def draai(winkels_pad: Path, producten_pad: Path, uit_pad: Path, history_pad: Pa
                 **({"bulk": w["bulk"]} if isinstance(w.get("bulk"), dict) else {}),
                 # levertijd in werkdagen naar NL (bron: "winkel" = van hun site, "schatting" = nog niet nagekeken)
                 **({"lever": w["levertijd"]} if isinstance(w.get("levertijd"), dict) else {}),
-                # België: eigen tarief, False = levert niet, geen sleutel = zelfde als NL (niet nagekeken)
-                **({"be": None} if w.get("be") is False else
-                   {"be": {"ship": w["be"].get("verzending", 0), "freeFrom": w["be"].get("gratis_vanaf"),
-                           "zeker": bool(w["be"].get("zeker", True))}} if isinstance(w.get("be"), dict) else {})}
+                # verzending per bestemmingsland: ontbrekend land = zelfde als NL (niet nagekeken), None = levert niet
+                **({"landen": landen_van(w)} if landen_van(w) else {}),
+                # staan de prijzen incl. of excl. btw? ("incl" tenzij de winkel anders aangeeft, bv. Amerikaanse winkels)
+                **({"tax": w["prijs_belasting"]} if w.get("prijs_belasting") in ("incl", "excl") else {})}
             for k, w in winkels.items() if w.get("actief") is not False
         },
         "products": uit_producten,
     }
+    koersen = koersen_weergave(vorige.get("koersen"))
+    if koersen:
+        uitvoer["koersen"] = koersen
 
     if not droog:
         if rapport["ok"] == 0 and vorige.get("products"):

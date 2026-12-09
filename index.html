@@ -448,7 +448,9 @@ footer .populair a { color: var(--muted); }
       </div>
       <label class="switch" for="voorraad"><input type="checkbox" id="voorraad"> In stock only</label>
       <label class="switch" for="prime" hidden><input type="checkbox" id="prime"> Ik heb Prime</label>
-      <label class="switch" for="belgie" hidden><input type="checkbox" id="belgie"> Ik woon in België</label>
+      <label class="switch" for="land" style="gap:6px">Ship to <select id="land" aria-label="Destination country"></select></label>
+      <label class="switch" for="valuta" style="gap:6px">Currency <select id="valuta" aria-label="Display currency"></select></label>
+      <p id="landnoot" class="adinline" style="margin:4px 0 0" hidden></p>
       </div></div>
       <div class="fgroep"><h3>More</h3><div class="frij">
       <label class="switch" for="bulk" title="Uses shop bulk discounts (such as Bambu Lab and Snapmaker) and spreads shipping over the number of spools you choose"><input type="checkbox" id="bulk"> I buy in bulk</label>
@@ -596,21 +598,31 @@ function start(data) {
   };
   var PAGINA = 30;
   var shops = data.shops;
-  var eur = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
-  var state = { q: "", brands: [], winkels: [], kleur: "", gewicht: "", spoel: "", voorraad: false, matte: false, bundel: false, bulk: false, alleenFav: false, print: "", sort: "kg", mat: "Alles", ship: true, prime: false, be: false, open: {}, toon: PAGINA };
-  try { var s = JSON.parse(localStorage.getItem("spoolmarket-filters") || "null"); if (s) { state.sort = s.sort || state.sort; state.ship = s.ship !== false; state.prime = s.prime === true; state.be = s.be === true; } } catch (e) {}
+  var koersen = data.koersen || {};
+  var LANDEN = [["NL", "Netherlands"], ["BE", "Belgium"], ["DE", "Germany"], ["FR", "France"], ["AT", "Austria"], ["IT", "Italy"], ["ES", "Spain"], ["IE", "Ireland"], ["LU", "Luxembourg"], ["PT", "Portugal"], ["DK", "Denmark"], ["SE", "Sweden"], ["FI", "Finland"], ["PL", "Poland"], ["CZ", "Czechia"], ["GB", "United Kingdom"], ["US", "United States"], ["CA", "Canada"], ["AU", "Australia"], ["CH", "Switzerland"], ["NO", "Norway"]];
+  var EU_LANDEN = "NL BE DE FR AT IT ES IE LU PT DK SE FI PL CZ".split(" ");
+  var LAND_VALUTA = { GB: "GBP", US: "USD", CA: "CAD", AU: "AUD", CH: "CHF", SE: "SEK", DK: "DKK", PL: "PLN", CZ: "CZK", NO: "NOK" };
+  var fmtCache = {};
+  var wisselInst = { code: "EUR" };
+  function fmtVoor(code) { return fmtCache[code] || (fmtCache[code] = new Intl.NumberFormat(code === "USD" ? "en-US" : code === "GBP" ? "en-GB" : "en-IE", { style: "currency", currency: code })); }
+  // Alle bedragen staan in euro; de weergave rekent om met de ECB-koers uit data.koersen (alleen om te tonen)
+  var eur = { format: function (x) { var c = wisselInst.code, k = c === "EUR" ? 1 : koersen[c]; return k ? fmtVoor(k === 1 ? "EUR" : c).format(x * k) : fmtVoor("EUR").format(x); } };
+  var state = { q: "", brands: [], winkels: [], kleur: "", gewicht: "", spoel: "", voorraad: false, matte: false, bundel: false, bulk: false, alleenFav: false, print: "", sort: "kg", mat: "Alles", ship: true, prime: false, land: "NL", valuta: "", open: {}, toon: PAGINA };
+  try { var s = JSON.parse(localStorage.getItem("spoolmarket-filters") || "null"); if (s) { state.sort = s.sort || state.sort; state.ship = s.ship !== false; state.prime = s.prime === true; if (s.land && LANDEN.some(function (l) { return l[0] === s.land; })) state.land = s.land; if (s.valuta) state.valuta = s.valuta; } } catch (e) {}
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function shopNaam(k) { return (shops[k] && shops[k].name) || k; }
+  function shopNaam(k) { var s = shops[k]; return ((s && s.name) || k) + (s && s.tax === "excl" ? " (excl. tax)" : ""); }
   var AMAZON_TAG = "spoolmarket-21";
   function amazonZoek(p) { return "https://www.amazon.nl/s?k=" + encodeURIComponent(p.brand + " " + p.name + " " + (p.colorName || "") + " filament") + "&tag=" + AMAZON_TAG; }
   function amazonLink(p, kort) { return "";
     return '<a class="amz" href="' + esc(amazonZoek(p)) + '" target="_blank" rel="sponsored nofollow noopener">' + (kort ? "Op Amazon" : "Ook bekijken op Amazon.nl") + ' <span aria-hidden="true">→</span></a>' + (kort ? "" : '<span class="adinline">ad link</span>'); }
   // België: eigen tarief per winkel (shops[k].be), be === null = levert niet naar België, geen be = zelfde als NL (niet nagekeken)
-  function tarief(shop) { var s = shops[shop] || {}; return state.be && s.be ? s.be : s; }
-  function leverbaar(shop) { return !state.be || (shops[shop] || {}).be !== null; }
-  function beSchatting(shop) { var s = shops[shop] || {}; return state.be && !(s.be && s.be.zeker); }
+  // Verzending per bestemmingsland: shops[k].landen[CC] = tarief, null = levert niet, ontbrekend = zelfde als NL (schatting)
+  function landTarief(shop) { var l = (shops[shop] || {}).landen; return l && state.land !== "NL" && state.land in l ? l[state.land] : undefined; }
+  function tarief(shop) { var s = shops[shop] || {}, t = landTarief(shop); return t ? t : s; }
+  function leverbaar(shop) { return landTarief(shop) !== null; }
+  function beSchatting(shop) { var t = landTarief(shop); return state.land !== "NL" && !(t && t.zeker); }
   // Bulk discount: handmatig bijgehouden per winkel (shops[k].bulk), verborgen als de controle ouder is dan 14 dagen
   var BULK_ROLLEN = 4;
   function bulkVan(shop) {
@@ -645,10 +657,10 @@ function start(data) {
   function leverInfo(o) {
     if (!o.stock) return null;
     var l = (shops[o.shop] || {}).lever; if (!l || !l.dagen) return null;
-    var max = l.dagen[1] + (state.be && o.shop !== "123-3d" ? 1 : 0);
+    var max = l.dagen[1] + (state.land === "NL" ? 0 : EU_LANDEN.indexOf(state.land) >= 0 ? 1 : 5);
     var kleur = max <= 2 ? "#1f7a3a" : max <= 3 ? "#4caf50" : max <= 5 ? "#e8c21c" : max <= 12 ? "#ef7d22" : "#d23b2f";
     var tekst = (l.dagen[0] === max ? max : l.dagen[0] + "–" + max) + (max === 1 ? " business day" : " business days");
-    return { kleur: kleur, tekst: tekst, schatting: l.bron !== "winkel" || state.be };
+    return { kleur: kleur, tekst: tekst, schatting: l.bron !== "winkel" || state.land !== "NL" };
   }
   function leverIcoon(o) {
     var i = leverInfo(o); if (!i) return "";
@@ -898,7 +910,7 @@ function start(data) {
     else if (u.get("materiaal") && mats.some(function (m) { return m[0] === u.get("materiaal"); })) state.mat = u.get("materiaal");
     if (u.get("mat") === "1") state.matte = true;
     $("matfilter").checked = !!state.matte;
-    if (u.get("land") === "be") { state.be = true; $("belgie").checked = true; herbereken(); }
+    var ul = (u.get("land") || "").toUpperCase(); if (ul && LANDEN.some(function (l) { return l[0] === ul; })) { state.land = ul; zetLand(true); herbereken(); }
     if (u.get("bundel") === "1") { state.bundel = true; $("bundelfilter").checked = true; }
     if (u.get("bulk") === "1") { state.bulk = true; $("bulk").checked = true; }
     if ([4, 6, 8, 10].indexOf(+u.get("rollen")) >= 0) { BULK_ROLLEN = +u.get("rollen"); $("rollen").value = String(BULK_ROLLEN); }
@@ -926,7 +938,7 @@ function start(data) {
       if (state.matte) u.set("mat", "1");
       if (state.bundel) u.set("bundel", "1");
       if (state.bulk) { u.set("bulk", "1"); if (BULK_ROLLEN !== 4) u.set("rollen", String(BULK_ROLLEN)); }
-      if (state.be) u.set("land", "be");
+      if (state.land !== "NL") u.set("land", state.land.toLowerCase());
       if (state.brands.length) u.set("merk", state.brands.join(","));
       if (state.winkels.length) u.set("winkel", alleNL(state.winkels) ? "nl" : state.winkels.join(","));
       if (state.kleur) u.set("kleur", state.kleur);
@@ -942,8 +954,23 @@ function start(data) {
   $("sort").addEventListener("change", function (e) { state.sort = e.target.value; bewaar(); render(); });
   $("ship").checked = state.ship;
   $("ship").addEventListener("change", function (e) { state.ship = e.target.checked; bewaar(); herbereken(); hero(); render(); });
-  $("belgie").checked = state.be;
-  $("belgie").addEventListener("change", function (e) { state.be = e.target.checked; bewaar(); schrijfUrl(); herbereken(); hero(); render(); });
+  // Landkeuze en valuta
+  $("land").innerHTML = LANDEN.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + '</option>'; }).join("");
+  function valutaLijst() { var codes = ["EUR"].concat(Object.keys(koersen).filter(function (k) { return k !== "datum"; })); $("valuta").innerHTML = codes.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join(""); }
+  function zetLand(zonderValuta) {
+    $("land").value = state.land;
+    if (!zonderValuta || !state.valuta) { var v = LAND_VALUTA[state.land] || "EUR"; state.valuta = koersen[v] ? v : "EUR"; }
+    wisselInst.code = state.valuta; $("valuta").value = state.valuta;
+    var n = $("landnoot"), naam = (LANDEN.filter(function (l) { return l[0] === state.land; })[0] || [])[1];
+    n.hidden = state.land === "NL";
+    n.textContent = EU_LANDEN.indexOf(state.land) >= 0 ? "Shipping to " + naam + " uses the Dutch rate unless the shop lists its own; delivery times are estimates."
+      : "Shipping to " + naam + " is estimated at Dutch rates and delivery times are rough; import duties, customs and local taxes are not included.";
+  }
+  valutaLijst();
+  if (!localStorage.getItem("spoolmarket-filters")) { var reg = ((navigator.language || "").split("-")[1] || "").toUpperCase(); if (LANDEN.some(function (l) { return l[0] === reg; })) state.land = reg; }
+  zetLand(true);
+  $("land").addEventListener("change", function (e) { state.land = e.target.value; state.valuta = ""; zetLand(false); bewaar(); schrijfUrl(); herbereken(); hero(); render(); });
+  $("valuta").addEventListener("change", function (e) { state.valuta = e.target.value; wisselInst.code = state.valuta; bewaar(); herbereken(); hero(); render(); });
   $("prime").checked = state.prime;
   $("favfilter").addEventListener("change", function (e) { state.alleenFav = e.target.checked; state.toon = PAGINA; render(); });
   Array.prototype.forEach.call(document.querySelectorAll(".printkeuze button"), function (b) {
@@ -957,7 +984,7 @@ function start(data) {
   $("soonbtn").addEventListener("click", function () { var s = $("soon"); s.classList.toggle("open"); $("soonbtn").setAttribute("aria-expanded", s.classList.contains("open")); });
   var FAV = {}; try { FAV = JSON.parse(localStorage.getItem("spoolmarket-favorieten") || "{}") || {}; } catch (e) {}
   function bewaarFav() { try { localStorage.setItem("spoolmarket-favorieten", JSON.stringify(FAV)); } catch (e) {} }
-  function bewaar() { try { localStorage.setItem("spoolmarket-filters", JSON.stringify({ sort: state.sort, ship: state.ship, prime: state.prime, be: state.be })); } catch (e) {} }
+  function bewaar() { try { localStorage.setItem("spoolmarket-filters", JSON.stringify({ sort: state.sort, ship: state.ship, prime: state.prime, land: state.land, valuta: state.valuta })); } catch (e) {} }
 
   function zoekPast(p) {
     var woorden = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1010,7 +1037,7 @@ function start(data) {
   // Filterpaneel: alle extra filters achter één knop
   function telFilters() {
     var n = state.brands.length + state.winkels.length + (state.kleur ? 1 : 0) + (state.gewicht ? 1 : 0) + (state.spoel ? 1 : 0)
-      + [state.voorraad, state.matte, state.bundel, state.bulk, state.alleenFav, state.be, state.prime].filter(Boolean).length;
+      + [state.voorraad, state.matte, state.bundel, state.bulk, state.alleenFav, state.prime].filter(Boolean).length;
     var t = $("filtertel"); t.textContent = n; t.hidden = !n;
   }
   $("filterknop").addEventListener("click", function () {
@@ -1021,7 +1048,7 @@ function start(data) {
   $("filterwis").addEventListener("click", function () {
     $("brandwis").click(); $("winkelwis").click();
     ["kleur", "gewicht", "spoel"].forEach(function (id) { $(id).value = ""; $(id).dispatchEvent(new Event("change")); });
-    ["voorraad", "matfilter", "bundelfilter", "bulk", "favfilter", "belgie", "prime"].forEach(function (id) { if ($(id).checked) { $(id).checked = false; $(id).dispatchEvent(new Event("change")); } });
+    ["voorraad", "matfilter", "bundelfilter", "bulk", "favfilter", "prime"].forEach(function (id) { if ($(id).checked) { $(id).checked = false; $(id).dispatchEvent(new Event("change")); } });
   });
   // Op de computer staat het filterpaneel als zijbalk links; op telefoon/tablet achter de Filters-knop in de balk
   var breed = window.matchMedia("(min-width: 1000px)");
