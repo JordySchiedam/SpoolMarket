@@ -1,0 +1,39 @@
+name: Update prices
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# Nooit twee runs tegelijk: een tweede run wacht tot de eerste klaar is (data.json niet dubbel opslaan).
+concurrency:
+  group: prijzen
+  cancel-in-progress: false
+
+jobs:
+  prijzen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python -m unittest discover -s engine/tests
+
+      - name: Prijzen ophalen
+        run: python engine/prijzen.py
+
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "spoolmarket-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Prijzen bijgewerkt $(date +%F)"
+          git pull --rebase --autostash
+          git push

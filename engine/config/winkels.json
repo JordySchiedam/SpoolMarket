@@ -1,0 +1,439 @@
+{
+  "3djake": {
+    "naam": "3DJake",
+    "levertijd": {
+      "dagen": [
+        2,
+        3
+      ],
+      "bron": "winkel"
+    },
+    "type": "html",
+    "affiliate": false,
+    "verzending": 6.9,
+    "gratis_vanaf": 54.9,
+    "_opmerking": "Zonder affiliate: prijzen van 3djake.nl-productpagina's. Verzending NL: €6,90, gratis vanaf €54,90 (van 3djake.nl). De Awin-feedinstellingen staan onder _feed_later, voor als er ooit een NL-programma komt.",
+    "_feed_later": {
+      "type": "feed",
+      "affiliate": true,
+      "feed_env": "AWIN_3DJAKE_FEED_URL",
+      "feed_is_affiliate": true,
+      "kolommen": {
+        "ean": "ean",
+        "id": "merchant_product_id",
+        "naam": "product_name",
+        "prijs": "search_price",
+        "voorraad": "in_stock",
+        "url": "aw_deep_link",
+        "verzending": "delivery_cost",
+        "merk": "brand_name",
+        "kleur": "colour",
+        "categorie": "merchant_category"
+      },
+      "verzending": 4.95,
+      "gratis_vanaf": 49,
+      "auto_catalogus": true,
+      "auto_max": 2000
+    },
+    "land": "AT",
+    "be": {
+      "verzending": 6.9,
+      "gratis_vanaf": 54.9,
+      "bron": "3djake.be: gratis standaardverzending vanaf € 54,90, anders € 6,90",
+      "zeker": true
+    }
+  },
+  "bambulab-eu": {
+    "naam": "Bambu Lab EU",
+    "levertijd": {
+      "dagen": [
+        3,
+        10
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://eu.store.bambulab.com/sitemap.xml",
+    "sitemap_filter": "product",
+    "url_filter": "/products/[^/?]*(pla|petg|tpu|abs|asa|pet-|pa6|paht|pc|filament|support)",
+    "url_uitsluiten": "/(en|de|fr|it|es|pl|nl)-?[a-z]*/products/|sample|bundle|kit",
+    "bulk": {
+      "label": "4+ rollen vanaf € 15,99",
+      "pagina": "https://eu.store.bambulab.com/pages/bambu-filament",
+      "los": {
+        "spoel": 25.99,
+        "refill": 22.99
+      },
+      "gecontroleerd": "2026-12-08",
+      "producten": "^((pla basic|pla matte|petg hf|petg translucent|abs)( refill)?|pla silk\\+)( [–-] |$)",
+      "staffel": [
+        {
+          "vanaf": 4,
+          "spoel": 18.99,
+          "refill": 15.99
+        },
+        {
+          "vanaf": 6,
+          "spoel": 16.99,
+          "refill": 13.99
+        }
+      ]
+    },
+    "merk": "Bambu Lab",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "verzending": 9.99,
+    "gratis_vanaf": 55,
+    "_opmerking": "Gratis verzending vanaf €55 (meeste EU-landen). Verzendkosten onder de drempel niet gevonden; dit is een schatting, controleren bij een bestelling.",
+    "land": "EU"
+  },
+  "snapmaker-eu": {
+    "naam": "Snapmaker EU",
+    "levertijd": {
+      "dagen": [
+        3,
+        9
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "affiliate": false,
+    "_affiliate_opmerking": "Impact-deeplink staat klaar maar uit: adblockers blokkeren sjv.io, waardoor klikken niet aankomen, en de commissie is maar 1%. Sjabloon: https://snapmaker.sjv.io/c/8381885/4128315/16240?u={url}",
+    "url": "https://eu.snapmaker.com",
+    "bulk": {
+      "label": "2+ rollen 20%, 4+ 30%, 6+ 35%, 10+ 43% korting",
+      "pagina": "https://eu.snapmaker.com/collections/filament-bulk-sale",
+      "producten": "^(snapspeed pla|matte pla|silk pla|silk dual-color pla|petg hf|petg translucent|petg-cf|pla-cf|pla translucent|pla glow|pla rainbow|wood pla|abs|asa|tpu 90a|tpu 95a hf|peba[^–-]*|support for pla)( [–-] |$)",
+      "gecontroleerd": "2026-12-07",
+      "staffel": [
+        {
+          "vanaf": 2,
+          "korting": 20
+        },
+        {
+          "vanaf": 4,
+          "korting": 30
+        },
+        {
+          "vanaf": 6,
+          "korting": 35
+        },
+        {
+          "vanaf": 10,
+          "korting": 43
+        }
+      ]
+    },
+    "merk": "Snapmaker",
+    "auto_catalogus": true,
+    "verzending": 9.99,
+    "gratis_vanaf": 89,
+    "_opmerking": "Gratis verzending vanaf €89 (eu.snapmaker.com). Prijzen incl. Duitse btw; bij afrekenen naar NL kan dat iets afwijken. Verzendkosten onder de drempel niet gevonden; dit is een schatting, controleren bij een bestelling.",
+    "land": "EU"
+  },
+  "creality-eu": {
+    "naam": "Creality EU",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": true,
+    "affiliate_sjabloon": "https://www.awin1.com/cread.php?awinmid=97013&awinaffid=3163478&ued={url}",
+    "_affiliate_opmerking": "Awin CrealityOfficialStore (97013), toegelaten 24 nov 2026, commissie 5-10% (per groep), cookie 30 dagen; deeplink naar store.creality.com/eu getest.",
+    "sitemap": "https://store.creality.com/eu/sitemap.xml",
+    "sitemap_filter": "sitemap_products",
+    "url_filter": "filament",
+    "url_uitsluiten": "storage|dryer|box|system|holder|plate|nozzle|cfs|rack|kit",
+    "merk": "Creality",
+    "auto_catalogus": true,
+    "verzending": 9.99,
+    "gratis_vanaf": 99,
+    "_opmerking": "Gratis verzending vanaf €99 (store.creality.com/eu). Varianten hebben geen kleurnaam in de data: één regel per product met de laagste prijs. Verzendkosten onder de drempel niet gevonden; dit is een schatting, controleren bij een bestelling.",
+    "land": "EU"
+  },
+  "esun-eu": {
+    "naam": "eSUN",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "pagina_type": "magento",
+    "affiliate": false,
+    "sitemap": "https://eu.esun3d.com/media/sitemap/sitemap_eu.xml",
+    "url_filter": "^https://eu\\.esun3d\\.com/[a-z0-9+-]+-product$",
+    "titel_uitsluiten": "resin|-like|odorlite|\\bset\\b|\\bPVA\\b",
+    "merk": "eSUN",
+    "categorie_extra": "filament",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 200,
+    "verzending": 5.99,
+    "gratis_vanaf": 99,
+    "affiliate_sjabloon": "https://www.awin1.com/cread.php?awinmid=99267&awinaffid=3163478&ued={url}",
+    "_opmerking": "Officiële eSUN EU-webshop (Magento, prijzen in EUR). Awin-programma 99267 is nog 'pending' en heeft geen productfeed: na goedkeuring alleen \"affiliate\" op true zetten. Verzendkosten naar NL zijn een schatting (site noemt $5,99 / gratis vanaf $99 voor de VS); controleren bij een bestelling. Gewicht staat niet op de pagina's: standaard 1 kg, tenzij de titel iets anders zegt (3KG, 5KG). Niet-leverbare producten staan op een nepprijs (€87,99/€99,99 per kg); alles boven €60/kg wordt daarom overgeslagen.",
+    "max_prijs_per_kg": 60,
+    "land": "EU"
+  },
+  "flashforge-eu": {
+    "naam": "Flashforge EU",
+    "levertijd": {
+      "dagen": [
+        5,
+        7
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://eu.flashforge.com",
+    "dubbele_opties_weg": true,
+    "affiliate": false,
+    "merk": "Flashforge",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|sample|printer|adventurer|creator|guide|dry|tube|plate|nozzle|box",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 5,
+    "verzending": 0,
+    "gratis_vanaf": 0,
+    "_opmerking": "Flashforge EU (Shopify, EUR, NL is DDP). Verzendbeleid: gratis voor artikelen uit lokaal magazijn; filament lijkt EU-voorraad, nog bevestigen. Rollen wegen 1,1 kg incl. verpakking: standaard 1 kg.",
+    "land": "EU"
+  },
+  "elegoo-eu": {
+    "naam": "Elegoo EU",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://eu.elegoo.com",
+    "affiliate": false,
+    "merk": "Elegoo",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|proef|printer|kobra|neptune|centauri|giga|dryer|plate",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 10,
+    "verzending": 5.99,
+    "gratis_vanaf": 49,
+    "_opmerking": "Officiële Elegoo EU-webshop (Shopify, EUR, levert in NL). Verzendkosten niet in de policy gevonden: schatting, controleren. Gewicht staat vaak niet bij het product: standaard 1 kg, tenzij de titel '10 kg' e.d. zegt.",
+    "land": "EU"
+  },
+  "anycubic-eu": {
+    "naam": "Anycubic EU",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://eu.anycubic3d.com",
+    "affiliate": false,
+    "merk": "Anycubic",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|proef|printer|kobra|neptune|centauri|giga|dryer|plate",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 10,
+    "verzending": 5.99,
+    "gratis_vanaf": 49,
+    "_opmerking": "Officiële Anycubic EU-webshop (Shopify, EUR). Verzendkosten zijn een schatting, controleren.",
+    "land": "EU",
+    "max_prijs_per_kg": 50
+  },
+  "polymaker-eu": {
+    "naam": "Polymaker EU",
+    "levertijd": {
+      "dagen": [
+        2,
+        3
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://shop.polymaker.com/en-eu",
+    "affiliate": false,
+    "merk": "Polymaker",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|proef|printer|kobra|neptune|centauri|giga|dryer|plate",
+    "auto_catalogus": true,
+    "max_paginas": 10,
+    "verzending": 5.99,
+    "gratis_vanaf": 49,
+    "_opmerking": "Officiële Polymaker-webshop, EU-markt (Shopify, EUR, magazijn in Houten). Verzending EU volgens hun policy: €5,99, gratis vanaf €49.",
+    "land": "NL"
+  },
+  "colorfabb": {
+    "naam": "colorFabb",
+    "levertijd": {
+      "dagen": [
+        1,
+        2
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "pagina_type": "magento",
+    "affiliate": false,
+    "sitemap": "https://colorfabb.com/media/colorfabb_com/products.xml",
+    "url_filter": "colorfabb\\.com/[a-z0-9-]+-1-75-\\d+$",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|\\d\\s*x\\s*\\d|mix ?& ?match|sample|proef|collection|box",
+    "merk": "colorFabb",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "max_paginas": 700,
+    "verzending": 5.95,
+    "gratis_vanaf": 75,
+    "_opmerking": "Officiële colorFabb-webshop (Belfeld, NL), Magento. Elke kleur/maat heeft een eigen pagina; ~630 pagina's met 1,75 mm. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "NL",
+    "be": {
+      "verzending": 0,
+      "gratis_vanaf": 0,
+      "bron": "colorFabb: gratis verzending naar België vanaf 1 spoel (geldt niet voor samples)",
+      "zeker": true
+    }
+  },
+  "fiberlogy": {
+    "naam": "Fiberlogy",
+    "levertijd": {
+      "dagen": [
+        3,
+        5
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "pagina_type": "woocommerce",
+    "affiliate": false,
+    "sitemap": "https://fiberlogy.com/product-sitemap.xml",
+    "url_filter": "fiberlogy\\.com/en/product/",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|\\d\\s*x\\s*\\d|mix ?& ?match|sample|proef|collection|box",
+    "merk": "Fiberlogy",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "max_paginas": 150,
+    "verzending": 9.99,
+    "gratis_vanaf": null,
+    "_opmerking": "Officiële Fiberlogy-webshop (Polen), WooCommerce, prijzen in EUR incl. btw ('gross'). Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "PL"
+  },
+  "spectrum": {
+    "naam": "Spectrum Filaments",
+    "levertijd": {
+      "dagen": [
+        3,
+        9
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://shop.spectrumfilaments.com/sitemap.xml.gz",
+    "sitemap_filter": ".",
+    "url_filter": "/product-eng-\\d+-[^/]*1-75mm",
+    "url_uitsluiten": "set|bundle|sample",
+    "merk": "Spectrum",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "max_paginas": 600,
+    "verzending": 9.99,
+    "gratis_vanaf": null,
+    "_opmerking": "Officiële Spectrum-webshop (Polen, IdoSell), JSON-LD met EUR-prijzen. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "PL"
+  },
+  "rosa3d": {
+    "naam": "Rosa3D",
+    "levertijd": {
+      "dagen": [
+        3,
+        5
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://www.rosa3d.pl/sitemap.xml",
+    "sitemap_filter": "product",
+    "url_filter": "rosa3d\\.pl/en/[^/]*175mm",
+    "url_uitsluiten": "set|4x|bundle|fiflakbox",
+    "merk": "Rosa3D",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "max_paginas": 600,
+    "verzending": 9.99,
+    "gratis_vanaf": null,
+    "_opmerking": "Officiële Rosa3D-webshop (Polen), JSON-LD in EUR; verzending €9,99 volgens hun eigen productdata (voorbeeld Oostenrijk). Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "PL"
+  },
+  "extrudr": {
+    "naam": "Extrudr",
+    "levertijd": {
+      "dagen": [
+        3,
+        5
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://extrudr.com/sitemap.xml",
+    "url_filter": "extrudr\\.com/en/de/products/[^/]+/$",
+    "merk": "Extrudr",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "max_paginas": 80,
+    "verzending": 9.9,
+    "gratis_vanaf": null,
+    "_opmerking": "Officiële Extrudr-webshop (Oostenrijk), Duitse prijzen (/en/de/), JSON-LD met EAN per variant. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "AT"
+  },
+  "fillamentum": {
+    "naam": "Fillamentum",
+    "levertijd": {
+      "dagen": [
+        2,
+        4
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://shop.fillamentum.com",
+    "affiliate": false,
+    "merk": "Fillamentum",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|\\d\\s*x\\s*\\d|mix ?& ?match|sample|proef|collection|box",
+    "auto_catalogus": true,
+    "max_paginas": 5,
+    "verzending": 9.9,
+    "gratis_vanaf": null,
+    "_opmerking": "Officiële Fillamentum-webshop (Tsjechië), Shopify, EUR. Verzendkosten naar NL zijn een schatting; controleren bij een bestelling.",
+    "land": "CZ"
+  }
+}
