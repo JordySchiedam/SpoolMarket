@@ -1010,8 +1010,8 @@
     "standaard_gewicht": 1000,
     "auto_catalogus": true,
     "max_paginas": 12,
-    "verzending": 5.99,
-    "gratis_vanaf": 49,
+    "verzending": 15,
+    "gratis_vanaf": 50,
     "land": "US",
     "valuta": "USD",
     "prijs_belasting": "excl",
@@ -1020,12 +1020,12 @@
     ],
     "landen": {
       "US": {
-        "verzending": 5.99,
-        "gratis_vanaf": 49,
-        "zeker": false
+        "verzending": 15,
+        "gratis_vanaf": 50,
+        "zeker": true
       }
     },
-    "_opmerking": "Officiële Elegoo US-webshop (Shopify, USD, excl. verkoopbelasting). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+    "_opmerking": "Officiële Elegoo US-webshop (Shopify, USD, excl. verkoopbelasting). Standaardverzending 48 staten + DC: gratis vanaf $50, daaronder $15 vast (us.elegoo.com/policies/shipping-policy, 11 dec 2026)."
   },
   "anycubic-us": {
     "naam": "Anycubic US",
@@ -1046,8 +1046,8 @@
     "standaard_gewicht": 1000,
     "auto_catalogus": true,
     "max_paginas": 12,
-    "verzending": 5.99,
-    "gratis_vanaf": 49,
+    "verzending": 0,
+    "gratis_vanaf": 0,
     "land": "US",
     "valuta": "USD",
     "prijs_belasting": "excl",
@@ -1056,12 +1056,12 @@
     ],
     "landen": {
       "US": {
-        "verzending": 5.99,
-        "gratis_vanaf": 49,
-        "zeker": false
+        "verzending": 0,
+        "gratis_vanaf": 0,
+        "zeker": true
       }
     },
-    "_opmerking": "Officiële Anycubic US-webshop (Shopify, USD, excl. verkoopbelasting). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+    "_opmerking": "Officiële Anycubic US-webshop (Shopify, USD, excl. verkoopbelasting). Gratis verzending voor filament in de VS (store.anycubic.com/policies/shipping-policy, 11 dec 2026)."
   },
   "pihut-uk": {
     "naam": "The Pi Hut",
