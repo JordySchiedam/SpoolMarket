@@ -769,7 +769,7 @@ def _uit_jsonld(html: str, pagina_url: str, w: dict, index: dict) -> int:
                         groepen[id(var)] = prod
                 continue
             groep = groepen.get(id(prod), {})
-            aanb = [o for o in _aanbiedingen(prod) if parse_prijs(o.get("price")) and o.get("currency") in (None, "", "EUR")]
+            aanb = [o for o in _aanbiedingen(prod) if parse_prijs(o.get("price")) and o.get("currency") in (None, "", (w.get("valuta") or "EUR").upper())]
             if not aanb:
                 continue
             beste = min(aanb, key=lambda o: parse_prijs(o["price"]))
@@ -862,7 +862,7 @@ def _uit_magento(html: str, pagina_url: str, w: dict, index: dict) -> int:
         prijs = re.search(r'data-price-amount="([\d.]+)"[^>]*data-price-type="finalPrice"', html) or \
             re.search(r'product:price:amount" content="([^"]+)"', html)
         munt = re.search(r'product:price:currency" content="([^"]+)"', html)
-        if prijs and parse_prijs(prijs.group(1)) and (not munt or munt.group(1) == "EUR"):
+        if prijs and parse_prijs(prijs.group(1)) and (not munt or munt.group(1) == (w.get("valuta") or "EUR").upper()):
             if re.search(r'class="stock (un)?available', html):
                 op_voorraad = 'class="stock available' in html
             else:
