@@ -815,5 +815,109 @@
     "gratis_vanaf": 100,
     "land": "SI",
     "_opmerking": "Sloveense fabrikant met eigen webshop (WooCommerce, Store API, prijzen in euro). Verzending naar Nederland en België € 8,90, gratis vanaf € 100, volgens de verzendpagina (9 dec 2026). Levertijd is een schatting."
+  },
+  "filamentive": {
+    "naam": "Filamentive",
+    "levertijd": {
+      "dagen": [
+        1,
+        3
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "woo_store",
+    "affiliate": false,
+    "url": "https://filamentive.com",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "max_paginas": 10,
+    "merk": "Filamentive",
+    "standaard_gewicht": 1000,
+    "titel_uitsluiten": "printer|dryer|resin|nozzle|sample|bundle|pallet",
+    "valuta": "GBP",
+    "land": "GB",
+    "levert_alleen": [
+      "GB"
+    ],
+    "verzending": 0,
+    "gratis_vanaf": null,
+    "landen": {
+      "GB": {
+        "verzending": 0,
+        "gratis_vanaf": null,
+        "zeker": true
+      }
+    },
+    "_opmerking": "Britse fabrikant (gerecycled filament), WooCommerce Store API, prijzen in pond. Gratis levering voor alle UK-orders (filamentive.com/delivery-policy-uk-international, 11 dec 2026). Levertijd is een schatting (streeft naar de volgende dag). Of de prijzen btw bevatten is niet bevestigd, daarom nog geen belastinglabel."
+  },
+  "creality-uk": {
+    "naam": "Creality UK",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://store.creality.com/uk/sitemap.xml",
+    "sitemap_filter": "sitemap_products",
+    "url_filter": "filament",
+    "url_uitsluiten": "storage|dryer|box|system|holder|plate|nozzle|cfs|rack|kit",
+    "merk": "Creality",
+    "auto_catalogus": true,
+    "verzending": 4.99,
+    "gratis_vanaf": 99,
+    "_opmerking": "Gratis verzending vanaf £99 (store.creality.com/uk, 11 dec 2026). Verzendkosten onder de drempel niet gevonden: £4,99 is een schatting. Geen affiliate-link (het Awin-programma geldt voor de EU-winkel). Varianten hebben geen kleurnaam: één regel per product met de laagste prijs.",
+    "land": "GB",
+    "valuta": "GBP",
+    "levert_alleen": [
+      "GB"
+    ],
+    "landen": {
+      "GB": {
+        "verzending": 4.99,
+        "gratis_vanaf": 99,
+        "zeker": false
+      }
+    }
+  },
+  "bambulab-uk": {
+    "naam": "Bambu Lab UK",
+    "levertijd": {
+      "dagen": [
+        1,
+        3
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://uk.store.bambulab.com/sitemap.xml",
+    "sitemap_filter": "product",
+    "url_filter": "/products/[^/?]*(pla|petg|tpu|abs|asa|pet-|pa6|paht|pc|filament|support)",
+    "url_uitsluiten": "/(en|de|fr|it|es|pl|nl)-?[a-z]*/products/|sample|bundle|kit",
+    "merk": "Bambu Lab",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "verzending": 4.99,
+    "gratis_vanaf": 45,
+    "_opmerking": "Britse Bambu Lab-winkel; verzendt vanuit een magazijn in het VK (1-3 werkdagen volgens een winkelgids). Verzendkosten en gratis-drempel naar het VK niet bevestigd: £4,99 en £45 zijn schattingen. Bulkkorting (staffel in euro) overgenomen niet: staat uit.",
+    "land": "GB",
+    "valuta": "GBP",
+    "levert_alleen": [
+      "GB"
+    ],
+    "landen": {
+      "GB": {
+        "verzending": 4.99,
+        "gratis_vanaf": 45,
+        "zeker": false
+      }
+    }
   }
 }

@@ -620,3 +620,21 @@ class TestBolTitels(unittest.TestCase):
     def test_refill_tussen_haakjes_blijft_zichtbaar(self):
         p = pz.herken_filament("Polymaker PolyTerra PLA (Refill 1kg / 1.75mm) Charcoal Black", "filament")
         self.assertIn("Refill", p["name"])
+
+
+class TestLevertAlleen(unittest.TestCase):
+    def test_alleen_gb_zet_andere_landen_op_none(self):
+        uit = pz.landen_van({"levert_alleen": ["GB"]})
+        self.assertNotIn("GB", uit)
+        self.assertIsNone(uit["NL"])
+        self.assertIsNone(uit["US"])
+
+    def test_bedragen_in_eigen_valuta_naar_euro(self):
+        pz._KOERSEN["GBP"] = 1.2
+        try:
+            uit = pz.landen_van({"valuta": "GBP", "landen": {"GB": {"verzending": 5, "gratis_vanaf": 100}}})
+            self.assertEqual(uit["GB"]["ship"], 6.0)
+            self.assertEqual(uit["GB"]["freeFrom"], 120.0)
+            self.assertEqual(pz.naar_euro({"valuta": "GBP"}, None), None)
+        finally:
+            pz._KOERSEN.pop("GBP", None)

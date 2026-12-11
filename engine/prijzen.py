@@ -1099,9 +1099,21 @@ def _zoek_urls(w: dict, ophaler: "Ophaler") -> list[str]:
     return list(gezien)[: w.get("max_paginas", 400)]
 
 
+ALLE_LANDEN = ("NL", "BE", "DE", "FR", "AT", "IT", "ES", "IE", "LU", "PT", "DK", "SE", "FI", "PL", "CZ", "GB", "US", "CA", "AU", "CH", "NO")
+
+
+def naar_euro(w: dict, bedrag):
+    """Verzendbedragen in winkels.json staan in de eigen valuta van de winkel (w["valuta"]); de site rekent in euro."""
+    if bedrag is None:
+        return None
+    val = (w.get("valuta") or "EUR").upper()
+    return bedrag if val == "EUR" else round(float(bedrag) * wisselkoers(val), 2)
+
+
 def landen_van(w: dict) -> dict:
     """Verzending per bestemmingsland uit winkels.json: w["landen"] = {"DE": {verzending, gratis_vanaf, zeker}, "US": false, ...}
-    (False = levert niet). Het oude veld w["be"] telt mee als land BE."""
+    (False = levert niet). Het oude veld w["be"] telt mee als land BE. Met w["levert_alleen"] = ["GB"] levert de winkel
+    aan geen enkel ander land (handig voor winkels buiten de EU). Bedragen staan in w["valuta"] (standaard euro)."""
     bron = dict(w.get("landen") or {})
     if "be" in w and "BE" not in bron:
         bron["BE"] = w["be"]
@@ -1110,7 +1122,13 @@ def landen_van(w: dict) -> dict:
         if t is False or t is None:
             uit[land.upper()] = None
         elif isinstance(t, dict):
-            uit[land.upper()] = {"ship": t.get("verzending", 0), "freeFrom": t.get("gratis_vanaf"), "zeker": bool(t.get("zeker", True))}
+            uit[land.upper()] = {"ship": naar_euro(w, t.get("verzending", 0)), "freeFrom": naar_euro(w, t.get("gratis_vanaf")),
+                                 "zeker": bool(t.get("zeker", True))}
+    if w.get("levert_alleen"):
+        ok = {c.upper() for c in w["levert_alleen"]}
+        for land in ALLE_LANDEN:
+            if land not in ok and land not in uit:
+                uit[land] = None
     return uit
 
 
@@ -1406,7 +1424,7 @@ def draai(winkels_pad: Path, producten_pad: Path, uit_pad: Path, history_pad: Pa
         "updated": nu_iso,
         "demo": False,
         "shops": {
-            k: {"name": w["naam"], "affiliate": bool(w.get("affiliate")), "ship": w.get("verzending", 0), "freeFrom": w.get("gratis_vanaf"),
+            k: {"name": w["naam"], "affiliate": bool(w.get("affiliate")), "ship": naar_euro(w, w.get("verzending", 0)), "freeFrom": naar_euro(w, w.get("gratis_vanaf")),
                 **({"land": w["land"]} if w.get("land") else {}),
                 # bulkkorting (handmatig bijgehouden, met controledatum; de site verbergt hem na 14 dagen)
                 **({"bulk": w["bulk"]} if isinstance(w.get("bulk"), dict) else {}),
