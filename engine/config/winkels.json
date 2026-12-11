@@ -321,9 +321,9 @@
     },
     "merk": "Snapmaker",
     "auto_catalogus": true,
-    "verzending": 9.99,
+    "verzending": 12,
     "gratis_vanaf": 89,
-    "_opmerking": "Gratis verzending vanaf €89 (eu.snapmaker.com). Prijzen incl. Duitse btw; bij afrekenen naar NL kan dat iets afwijken. Verzendkosten onder de drempel niet gevonden; dit is een schatting, controleren bij een bestelling.",
+    "_opmerking": "Gratis verzending vanaf €89; daaronder vanaf €12 (€4/kg, dus €12 voor één spoel) volgens eu.snapmaker.com/policies/shipping-policy (12 dec 2026). Levering 1-2 dagen verwerking + 2-7 werkdagen. Prijzen incl. Duitse btw; bij afrekenen naar NL kan dat iets afwijken.",
     "land": "EU"
   },
   "creality-eu": {
@@ -873,7 +873,7 @@
     "auto_catalogus": true,
     "verzending": 4.99,
     "gratis_vanaf": 99,
-    "_opmerking": "Gratis verzending vanaf £99 (store.creality.com/uk, 11 dec 2026). Verzendkosten onder de drempel niet gevonden: £4,99 is een schatting. Geen affiliate-link (het Awin-programma geldt voor de EU-winkel). Varianten hebben geen kleurnaam: één regel per product met de laagste prijs.",
+    "_opmerking": "Gratis verzending vanaf £99 (store.creality.com/uk/pages/shipping-and-delivery, 12 dec 2026 bevestigd; kosten eronder worden pas bij de kassa getoond). Verzendkosten onder de drempel niet gevonden: £4,99 is een schatting. Geen affiliate-link (het Awin-programma geldt voor de EU-winkel). Varianten hebben geen kleurnaam: één regel per product met de laagste prijs.",
     "land": "GB",
     "valuta": "GBP",
     "levert_alleen": [
