@@ -990,5 +990,77 @@
         "zeker": false
       }
     }
+  },
+  "elegoo-us": {
+    "naam": "Elegoo US",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://us.elegoo.com",
+    "affiliate": false,
+    "merk": "Elegoo",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|printer|kobra|neptune|centauri|giga|dryer|plate|combo|resin|nozzle|deals",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 12,
+    "verzending": 5.99,
+    "gratis_vanaf": 49,
+    "land": "US",
+    "valuta": "USD",
+    "prijs_belasting": "excl",
+    "levert_alleen": [
+      "US"
+    ],
+    "landen": {
+      "US": {
+        "verzending": 5.99,
+        "gratis_vanaf": 49,
+        "zeker": false
+      }
+    },
+    "_opmerking": "Officiële Elegoo US-webshop (Shopify, USD, excl. verkoopbelasting). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+  },
+  "anycubic-us": {
+    "naam": "Anycubic US",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://store.anycubic.com",
+    "affiliate": false,
+    "merk": "Anycubic",
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|printer|kobra|neptune|centauri|giga|dryer|plate|combo|resin|nozzle|deals",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 12,
+    "verzending": 5.99,
+    "gratis_vanaf": 49,
+    "land": "US",
+    "valuta": "USD",
+    "prijs_belasting": "excl",
+    "levert_alleen": [
+      "US"
+    ],
+    "landen": {
+      "US": {
+        "verzending": 5.99,
+        "gratis_vanaf": 49,
+        "zeker": false
+      }
+    },
+    "_opmerking": "Officiële Anycubic US-webshop (Shopify, USD, excl. verkoopbelasting). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
   }
 }
