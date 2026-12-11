@@ -919,5 +919,76 @@
         "zeker": false
       }
     }
+  },
+  "creality-us": {
+    "naam": "Creality US",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "winkel"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://store.creality.com/sitemap.xml",
+    "sitemap_filter": "sitemap_products",
+    "url_filter": "filament",
+    "url_uitsluiten": "storage|dryer|box|system|holder|plate|nozzle|cfs|rack|kit",
+    "merk": "Creality",
+    "auto_catalogus": true,
+    "verzending": 8.99,
+    "gratis_vanaf": 69,
+    "_opmerking": "Amerikaanse Creality-winkel, prijzen in dollar zonder verkoopbelasting. Filament en accessoires: gratis standaardverzending vanaf $69, onder $59 $8,99 (store.creality.com/pages/shipping-policy, 11 dec 2026); tussen $59 en $69 niet vermeld. Alleen de 48 aaneengesloten staten. Geen affiliate-link.",
+    "land": "US",
+    "valuta": "USD",
+    "prijs_belasting": "excl",
+    "levert_alleen": [
+      "US"
+    ],
+    "landen": {
+      "US": {
+        "verzending": 8.99,
+        "gratis_vanaf": 69,
+        "zeker": true
+      }
+    }
+  },
+  "bambulab-us": {
+    "naam": "Bambu Lab US",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "sitemap",
+    "affiliate": false,
+    "sitemap": "https://us.store.bambulab.com/sitemap.xml",
+    "sitemap_filter": "product",
+    "url_filter": "/products/[^/?]*(pla|petg|tpu|abs|asa|pet-|pa6|paht|pc|filament|support)",
+    "url_uitsluiten": "/(en|de|fr|it|es|pl|nl)-?[a-z]*/products/|sample|bundle|kit",
+    "merk": "Bambu Lab",
+    "categorie_extra": "filament",
+    "auto_catalogus": true,
+    "verzending": 9.99,
+    "gratis_vanaf": 59,
+    "_opmerking": "Amerikaanse Bambu Lab-winkel (dollar, zonder verkoopbelasting). Verzendkosten en gratis-drempel naar de VS niet bevestigd: $9,99 en $59 zijn schattingen.",
+    "land": "US",
+    "valuta": "USD",
+    "prijs_belasting": "excl",
+    "levert_alleen": [
+      "US"
+    ],
+    "landen": {
+      "US": {
+        "verzending": 9.99,
+        "gratis_vanaf": 59,
+        "zeker": false
+      }
+    }
   }
 }
