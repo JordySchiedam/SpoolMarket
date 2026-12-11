@@ -1137,5 +1137,42 @@
     "_opmerking": "Britse 123-3D-webshop (Shopify, GBP). Verzendkosten zijn een schatting, controleren (11 dec 2026). UIT (11 dec): filter pakt niet-filament (bevestigingsmateriaal, lijm); eerst nauwkeurig filter/collectie nodig. 12 dec: collectie \"filament\" gebruikt i.p.v. hele catalogus, pennen/bundels/samples uitgesloten.",
     "actief": true,
     "collectie": "filament"
+  },
+  "sovol-us": {
+    "naam": "Sovol US",
+    "levertijd": {
+      "dagen": [
+        3,
+        7
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://www.sovol3d.com",
+    "affiliate": false,
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "blind box|sample|printer|dryer|laser",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 12,
+    "verzending": 9.99,
+    "gratis_vanaf": null,
+    "land": "US",
+    "valuta": "USD",
+    "prijs_belasting": "excl",
+    "levert_alleen": [
+      "US"
+    ],
+    "landen": {
+      "US": {
+        "verzending": 9.99,
+        "gratis_vanaf": null,
+        "zeker": false
+      }
+    },
+    "_opmerking": "Officiële Sovol-webshop (Shopify, USD, excl. verkoopbelasting), alleen collectie sovol-filaments (12 producten). Verzendbeleid (sovol3d.com/policies/shipping-policy, 12 dec 2026) noemt geen bedragen en sluit Alaska, Hawaii, Guam en Puerto Rico uit; €/$9,99 is een schatting.",
+    "collectie": "sovol-filaments",
+    "merk": "Sovol"
   }
 }
