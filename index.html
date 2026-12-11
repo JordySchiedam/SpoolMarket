@@ -621,7 +621,16 @@ function start(data) {
   // Verzending per bestemmingsland: shops[k].landen[CC] = tarief, null = levert niet, ontbrekend = zelfde als NL (schatting)
   function landTarief(shop) { var l = (shops[shop] || {}).landen; return l && state.land !== "NL" && state.land in l ? l[state.land] : undefined; }
   function tarief(shop) { var s = shops[shop] || {}, t = landTarief(shop); return t ? t : s; }
-  function leverbaar(shop) { return landTarief(shop) !== null; }
+  // Beschikbaarheid per land: EU-landen = zoals voorheen (alles tenzij de winkel expliciet niet levert).
+  // Buiten de EU (VK, VS, Canada, Australië, Zwitserland, Noorwegen) alleen winkels die dat land zelf noemen
+  // in landen{} of er gevestigd zijn; zonder die gegevens zouden we verkeerde verzendkosten tonen.
+  function leverbaar(shop) {
+    var t = landTarief(shop);
+    if (t === null) return false;
+    if (EU_LANDEN.indexOf(state.land) >= 0) return true;
+    return !!t || ((shops[shop] || {}).land === state.land);
+  }
+  function geenWinkels() { return !Object.keys(shops).some(function (k) { return leverbaar(k); }); }
   function beSchatting(shop) { var t = landTarief(shop); return state.land !== "NL" && !(t && t.zeker); }
   // Bulk discount: handmatig bijgehouden per winkel (shops[k].bulk), verborgen als de controle ouder is dan 14 dagen
   var BULK_ROLLEN = 4;
@@ -1094,7 +1103,8 @@ function start(data) {
     Array.prototype.forEach.call(document.querySelectorAll(".printkeuze button"), function (b) { b.setAttribute("aria-pressed", String((b.dataset.print ? +b.dataset.print : "") === state.print)); });
     $("count").textContent = met.length + (met.length === 1 ? " filament" : " filaments") + " · " + (state.ship ? "including" : "excluding") + " shipping";
     $("list").innerHTML = met.length ? met.slice(0, state.toon).map(rij).join("") :
-      '<div class="empty">No filament found. Try another search term, or choose ‘All’, ‘All brands’, ‘All shops’ and ‘All colours’.</div>';
+      (geenWinkels() ? '<div class="empty"><strong>No shops for ' + esc((LANDEN.filter(function (l) { return l[0] === state.land; })[0] || [])[1] || state.land) + ' yet.</strong><br>We are adding shops country by country. In the meantime you can browse prices for the Netherlands or another European country in the menu above.</div>'
+        : '<div class="empty">No filament found. Try another search term, or choose ‘All’, ‘All brands’, ‘All shops’ and ‘All colours’.</div>');
     $("more").hidden = met.length <= state.toon;
     $("morebtn").textContent = "Show more filaments (" + (met.length - state.toon) + " left)";
     $("soon").hidden = !zonder.length;
