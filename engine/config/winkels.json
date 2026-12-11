@@ -1095,7 +1095,8 @@
         "zeker": false
       }
     },
-    "_opmerking": "Britse Shopify-webshop (GBP, incl. btw). Catalogus van ~3750 producten, filament wordt eruit gefilterd (LED-filament uitgesloten). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+    "_opmerking": "Britse Shopify-webshop (GBP, incl. btw). Catalogus van ~3750 producten, filament wordt eruit gefilterd (LED-filament uitgesloten). Verzendkosten zijn een schatting, controleren (11 dec 2026). UIT (11 dec): filter pakt niet-filament (bevestigingsmateriaal, lijm); eerst nauwkeurig filter/collectie nodig.",
+    "actief": false
   },
   "123-3d-uk": {
     "naam": "123-3D UK",
@@ -1129,6 +1130,7 @@
         "zeker": false
       }
     },
-    "_opmerking": "Britse 123-3D-webshop (Shopify, GBP). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+    "_opmerking": "Britse 123-3D-webshop (Shopify, GBP). Verzendkosten zijn een schatting, controleren (11 dec 2026). UIT (11 dec): filter pakt niet-filament (bevestigingsmateriaal, lijm); eerst nauwkeurig filter/collectie nodig.",
+    "actief": false
   }
 }
