@@ -1077,7 +1077,7 @@
     "url": "https://thepihut.com",
     "affiliate": false,
     "categorie_extra": "filament",
-    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|printer|dryer|plate|combo|resin|nozzle|\\bLED\\b|nOOds|\\b12V\\b|\\b24V\\b|solder|neopixel|sample",
+    "titel_uitsluiten": "resin|sample|bundle|\\bpack\\b|dryer|printer|nozzle",
     "standaard_gewicht": 1000,
     "auto_catalogus": true,
     "max_paginas": 20,
@@ -1096,7 +1096,9 @@
       }
     },
     "_opmerking": "Britse Shopify-webshop (GBP, incl. btw). Catalogus van ~3750 producten, filament wordt eruit gefilterd (LED-filament uitgesloten). Verzendkosten zijn een schatting, controleren (11 dec 2026). UIT (11 dec): filter pakt niet-filament (bevestigingsmateriaal, lijm); eerst nauwkeurig filter/collectie nodig.",
-    "actief": false
+    "actief": true,
+    "collectie": "3dqf",
+    "titel_vereist": "filament"
   },
   "123-3d-uk": {
     "naam": "123-3D UK",
@@ -1112,7 +1114,7 @@
     "url": "https://www.123-3d.co.uk",
     "affiliate": false,
     "categorie_extra": "filament",
-    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|printer|dryer|plate|combo|resin|nozzle|\\bLED\\b|nOOds|\\b12V\\b|\\b24V\\b|solder|neopixel|sample",
+    "titel_uitsluiten": "\\bpen\\b|\\d-?pack|starter ?pack|sample|bundle|dryer|printer|nozzle|resin|storage|17-4|316L|\\bset\\b|\\bkit\\b",
     "standaard_gewicht": 1000,
     "auto_catalogus": true,
     "max_paginas": 20,
@@ -1130,7 +1132,8 @@
         "zeker": false
       }
     },
-    "_opmerking": "Britse 123-3D-webshop (Shopify, GBP). Verzendkosten zijn een schatting, controleren (11 dec 2026). UIT (11 dec): filter pakt niet-filament (bevestigingsmateriaal, lijm); eerst nauwkeurig filter/collectie nodig.",
-    "actief": false
+    "_opmerking": "Britse 123-3D-webshop (Shopify, GBP). Verzendkosten zijn een schatting, controleren (11 dec 2026). UIT (11 dec): filter pakt niet-filament (bevestigingsmateriaal, lijm); eerst nauwkeurig filter/collectie nodig. 12 dec: collectie \"filament\" gebruikt i.p.v. hele catalogus, pennen/bundels/samples uitgesloten.",
+    "actief": true,
+    "collectie": "filament"
   }
 }

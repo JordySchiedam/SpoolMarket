@@ -675,13 +675,17 @@ def _aanbod(index: dict, a: dict) -> None:
 def _shopify(w: dict, ophaler: "Ophaler") -> dict:
     basis = w["url"].rstrip("/")
     index: dict[str, dict] = {}
+    # optioneel: alleen één collectie van de shop ("collectie": handle), zodat andere producten niet meekomen
+    pad = f"{basis}/collections/{w['collectie']}/products.json" if w.get("collectie") else f"{basis}/products.json"
     for pagina in range(1, w.get("max_paginas", 20) + 1):
-        data = json.loads(ophaler.haal(f"{basis}/products.json?limit=250&page={pagina}").decode("utf-8"))
+        data = json.loads(ophaler.haal(f"{pad}?limit=250&page={pagina}").decode("utf-8"))
         producten = data.get("products", [])
         if not producten:
             break
         for pr in producten:
             if w.get("titel_uitsluiten") and re.search(w["titel_uitsluiten"], pr.get("title", ""), re.I):
+                continue
+            if w.get("titel_vereist") and not re.search(w["titel_vereist"], pr.get("title", ""), re.I):
                 continue
             opties = [o.get("name", "") for o in pr.get("options", [])]
             kleur_i = next((i for i, n in enumerate(opties) if re.search(r"kleur|colou?r|farbe", n, re.I)), None)
