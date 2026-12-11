@@ -1062,5 +1062,73 @@
       }
     },
     "_opmerking": "Officiële Anycubic US-webshop (Shopify, USD, excl. verkoopbelasting). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+  },
+  "pihut-uk": {
+    "naam": "The Pi Hut",
+    "levertijd": {
+      "dagen": [
+        2,
+        4
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://thepihut.com",
+    "affiliate": false,
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|printer|dryer|plate|combo|resin|nozzle|\\bLED\\b|nOOds|\\b12V\\b|\\b24V\\b|solder|neopixel|sample",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 20,
+    "verzending": 3.5,
+    "gratis_vanaf": null,
+    "land": "GB",
+    "valuta": "GBP",
+    "levert_alleen": [
+      "GB"
+    ],
+    "landen": {
+      "GB": {
+        "verzending": 3.5,
+        "gratis_vanaf": null,
+        "zeker": false
+      }
+    },
+    "_opmerking": "Britse Shopify-webshop (GBP, incl. btw). Catalogus van ~3750 producten, filament wordt eruit gefilterd (LED-filament uitgesloten). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
+  },
+  "123-3d-uk": {
+    "naam": "123-3D UK",
+    "levertijd": {
+      "dagen": [
+        2,
+        4
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "methode": "shopify",
+    "url": "https://www.123-3d.co.uk",
+    "affiliate": false,
+    "categorie_extra": "filament",
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|printer|dryer|plate|combo|resin|nozzle|\\bLED\\b|nOOds|\\b12V\\b|\\b24V\\b|solder|neopixel|sample",
+    "standaard_gewicht": 1000,
+    "auto_catalogus": true,
+    "max_paginas": 20,
+    "verzending": 5.95,
+    "gratis_vanaf": null,
+    "land": "GB",
+    "valuta": "GBP",
+    "levert_alleen": [
+      "GB"
+    ],
+    "landen": {
+      "GB": {
+        "verzending": 5.95,
+        "gratis_vanaf": null,
+        "zeker": false
+      }
+    },
+    "_opmerking": "Britse 123-3D-webshop (Shopify, GBP). Verzendkosten zijn een schatting, controleren (11 dec 2026)."
   }
 }
