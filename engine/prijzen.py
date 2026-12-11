@@ -162,6 +162,27 @@ class Ophaler:
 # Bron 1: productfeeds (Awin, Daisycon, ...)
 # --------------------------------------------------------------------------------------
 
+def feed_diagnose(ruw: bytes, kolommen: dict) -> str:
+    """Korte uitleg als een feed 0 regels geeft: grootte, kolomnamen en welke verwachte kolommen ontbreken (geen inhoud, geen URL)."""
+    tekst = ruw.decode("utf-8-sig", "replace")
+    regels = tekst.replace("\r\n", "\n").split("\n")
+    kop = regels[0][:300]
+    if kop.lstrip().startswith(("<", "{")):
+        return f"{len(ruw)} bytes, geen csv maar: {kop[:120]!r}"
+    scheiding = max(",;|\t", key=kop.count)
+    namen = [n.strip().strip('"') for n in kop.split(scheiding)]
+    ontbreekt = [f"{k}={v}" for k, v in kolommen.items() if v and v not in namen and k in ("prijs", "naam", "url", "ean", "id")]
+    valuta = ""
+    if kolommen.get("valuta") and kolommen["valuta"] in namen:
+        i = namen.index(kolommen["valuta"])
+        try:
+            rij = next(csv.reader([regels[1]], delimiter=scheiding))
+            valuta = f", valuta eerste rij={rij[i]!r}"
+        except Exception:  # noqa: BLE001
+            pass
+    return f"{len(ruw)} bytes, {max(len(regels) - 1, 0)} rijen, kolommen: {', '.join(namen[:40])}; ontbreekt: {ontbreekt or 'niets'}{valuta}"
+
+
 def lees_feed(ruw: bytes, kolommen: dict) -> dict[str, dict]:
     """Leest een CSV-feed en geeft {sleutel: aanbieding} terug, per EAN én per winkel-ID."""
     tekst = ruw.decode("utf-8-sig", "replace")
@@ -1262,8 +1283,11 @@ def draai(winkels_pad: Path, producten_pad: Path, uit_pad: Path, history_pad: Pa
             rapport["feeds"][sleutel] = "geen feed-URL ingesteld (" + w.get("feed_env", "?") + ")"
             continue
         try:
-            feeds[sleutel] = lees_feed(ophaler.haal(url, robots=False), w["kolommen"])
+            ruw = ophaler.haal(url, robots=False)
+            feeds[sleutel] = lees_feed(ruw, w["kolommen"])
             rapport["feeds"][sleutel] = f"{len(feeds[sleutel])} regels"
+            if not feeds[sleutel]:
+                rapport["feeds"][sleutel] += " · " + feed_diagnose(ruw, w["kolommen"])
         except Exception as e:  # noqa: BLE001
             rapport["feeds"][sleutel] = f"mislukt: {e}"
 
