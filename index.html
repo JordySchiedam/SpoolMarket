@@ -967,7 +967,15 @@ function start(data) {
       : "Shipping to " + naam + " is estimated at Dutch rates and delivery times are rough; import duties, customs and local taxes are not included.";
   }
   valutaLijst();
-  if (!localStorage.getItem("spoolmarket-filters")) { var reg = ((navigator.language || "").split("-")[1] || "").toUpperCase(); if (LANDEN.some(function (l) { return l[0] === reg; })) state.land = reg; }
+  // Eerste bezoek: land raden uit tijdzone (betrouwbaarst), anders uit de taalregio. Alles in de browser, niets wordt verstuurd.
+  var TIJDZONE_LAND = { "Europe/Amsterdam": "NL", "Europe/Brussels": "BE", "Europe/Berlin": "DE", "Europe/Paris": "FR", "Europe/Vienna": "AT", "Europe/Rome": "IT", "Europe/Madrid": "ES", "Europe/Dublin": "IE", "Europe/Luxembourg": "LU", "Europe/Lisbon": "PT", "Europe/Copenhagen": "DK", "Europe/Stockholm": "SE", "Europe/Helsinki": "FI", "Europe/Warsaw": "PL", "Europe/Prague": "CZ", "Europe/London": "GB", "Europe/Zurich": "CH", "Europe/Oslo": "NO", "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA", "America/Halifax": "CA", "Australia/Sydney": "AU", "Australia/Melbourne": "AU", "Australia/Brisbane": "AU", "Australia/Perth": "AU", "Australia/Adelaide": "AU" };
+  function raadLand() {
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var c = TIJDZONE_LAND[tz] || (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana)|^Pacific\/Honolulu$/.test(tz) ? "US" : "");
+    if (!c) c = ((navigator.language || "").split("-")[1] || "").toUpperCase();
+    return LANDEN.some(function (l) { return l[0] === c; }) ? c : "";
+  }
+  if (!localStorage.getItem("spoolmarket-filters") && !new URLSearchParams(location.search).get("land")) { var gok = raadLand(); if (gok) state.land = gok; }
   zetLand(true);
   $("land").addEventListener("change", function (e) { state.land = e.target.value; state.valuta = ""; zetLand(false); bewaar(); schrijfUrl(); herbereken(); hero(); render(); });
   $("valuta").addEventListener("change", function (e) { state.valuta = e.target.value; wisselInst.code = state.valuta; bewaar(); herbereken(); hero(); render(); });
