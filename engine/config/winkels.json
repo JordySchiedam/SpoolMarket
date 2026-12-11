@@ -548,7 +548,7 @@
     "type": "catalogus",
     "methode": "shopify",
     "url": "https://shop.polymaker.com/en-eu",
-    "affiliate": false,
+    "affiliate": true,
     "merk": "Polymaker",
     "categorie_extra": "filament",
     "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|mix ?& ?match|sample|proef|printer|kobra|neptune|centauri|giga|dryer|plate",
@@ -556,8 +556,10 @@
     "max_paginas": 10,
     "verzending": 5.99,
     "gratis_vanaf": 49,
-    "_opmerking": "Officiële Polymaker-webshop, EU-markt (Shopify, EUR, magazijn in Houten). Verzending EU volgens hun policy: €5,99, gratis vanaf €49.",
-    "land": "NL"
+    "_opmerking": "Officiële Polymaker-webshop, EU-markt (Shopify, EUR, magazijn in Houten). Verzending EU volgens hun policy: €5,99, gratis vanaf €49. Affiliate (Superfiliate, code SPOELPRIJS): per product een secundaire link shop.polymaker.com/SPOELPRIJS?q=<handle>; 63 links aangemaakt door Polymaker (12 dec 2026). Handles zonder eigen link vallen terug op een gewone link via \"affiliate_handles\" zodra de lijst bekend is.",
+    "land": "NL",
+    "affiliate_sjabloon": "https://shop.polymaker.com/SPOELPRIJS?q={handle}",
+    "affiliate_env": {}
   },
   "colorfabb": {
     "naam": "colorFabb",

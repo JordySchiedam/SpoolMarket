@@ -669,3 +669,15 @@ class TestBewaarOudeAanbiedingen(unittest.TestCase):
         self.assertEqual(n, 1)
         self.assertEqual(uit[0]["id"], "a")
         self.assertEqual([o["shop"] for o in uit[0]["offers"]], ["kapot"])
+
+
+class TestAffiliateHandle(unittest.TestCase):
+    def test_handle_sjabloon(self):
+        w = {"affiliate": True, "affiliate_sjabloon": "https://shop.example.com/CODE?q={handle}", "affiliate_env": {}}
+        self.assertEqual(pz.affiliate_url("https://shop.example.com/en/products/abc-pla?variant=1", w),
+                         "https://shop.example.com/CODE?q=abc-pla")
+        self.assertEqual(pz.affiliate_url("https://shop.example.com/en/collections/x", w),
+                         "https://shop.example.com/en/collections/x")
+        w["affiliate_handles"] = ["other"]
+        self.assertEqual(pz.affiliate_url("https://shop.example.com/en/products/abc-pla", w),
+                         "https://shop.example.com/en/products/abc-pla")

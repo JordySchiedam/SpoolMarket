@@ -1235,6 +1235,12 @@ def affiliate_url(url: str, winkel: dict) -> str:
         return url  # nog geen ID ingesteld: gewone link
     waarden["url"] = urllib.parse.quote(url, safe="")
     waarden["url_raw"] = url
+    if "{handle}" in sjabloon:
+        # productlinks per handle (bijv. Polymaker/Superfiliate: shop.polymaker.com/CODE?q=<handle>)
+        m = re.search(r"/products/([^/?#]+)", url)
+        if not m or (winkel.get("affiliate_handles") is not None and m.group(1) not in winkel["affiliate_handles"]):
+            return url
+        waarden["handle"] = m.group(1)
     return sjabloon.format(**waarden)
 
 
