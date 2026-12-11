@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpoolMarket – Filament prices across Europe, per kilo</title>
-<meta name="description" content="Compare 3D printer filament prices across European shops. PLA, PETG and TPU converted to a price per kilo, shipping included. Updated every morning.">
+<title>SpoolMarket – Filament prices worldwide, per kilo</title>
+<meta name="description" content="Compare 3D printer filament prices across shops worldwide. PLA, PETG and TPU converted to a price per kilo, shipping included. Updated every morning.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="SpoolMarket: the lowest price per kilo of filament">
-<meta property="og:description" content="PLA, PETG and TPU compared across European shops, per kilo and including shipping.">
+<meta property="og:description" content="PLA, PETG and TPU compared across shops worldwide, per kilo and including shipping.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spoolmarket.com/">
 <meta property="og:site_name" content="SpoolMarket">
@@ -387,7 +387,7 @@ footer .populair a { color: var(--muted); }
     <div>
       <div class="eyebrow">3D printer filament price comparison</div>
       <h1>Every spool. The lowest price <em>per kilo.</em></h1>
-      <p class="lead">Every morning we compare PLA, PETG and TPU across European shops and convert everything to a price per kilo, shipping included.</p>
+      <p class="lead">Every morning we compare PLA, PETG and TPU across shops worldwide and convert everything to a price per kilo, shipping included.</p>
       <form class="search" id="zoekform" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <label for="q" class="sr">Search filament</label>
@@ -489,7 +489,7 @@ footer .populair a { color: var(--muted); }
   <div class="wrap">
     <h2>How SpoolMarket works</h2>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h3>New prices every morning</h3><p>Every day we fetch current prices and stock from European filament shops.</p></div>
+      <div class="step"><div class="n">01</div><h3>New prices every morning</h3><p>Every day we fetch current prices and stock from filament shops around the world.</p></div>
       <div class="step"><div class="n">02</div><h3>Fairly compared per kilo</h3><p>A 750 gram spool and a 4 kilo bundle can be compared directly. Shipping costs are included.</p></div>
       <div class="step"><div class="n">03</div><h3>Always sorted by price</h3><p>The order never depends on what we earn from it. The cheapest shop is always on top.</p></div>
     </div>
@@ -500,7 +500,7 @@ footer .populair a { color: var(--muted); }
   <div class="wrap">
     <div>
       <p><strong>How we earn.</strong> Some links are affiliate links, marked ‘ad link’. If you buy through such a link we receive a small commission from the shop. You pay nothing extra and it has no influence on the order.</p>
-      <p>Prices are fetched automatically and may differ. Prices and shipping are shown for Dutch addresses; the price on the shop’s own site is leading.</p>
+      <p>Prices are fetched automatically and may differ. Pick your country above to see shipping and delivery estimates; prices can be shown in your own currency. The price on the shop’s own site is leading.</p>
     </div>
     <div></div>
     <div>
@@ -865,7 +865,7 @@ function start(data) {
     id: "winkel", alles: "All shops", leeg: "No shop found",
     items: winkelKeys.map(function (k) {
       return { waarde: k, label: shopNaam(k) + (shops[k].land && !isNL(k) ? " (" + shops[k].land + ")" : ""), aantal: telWinkel[k],
-               groep: heeftLand ? (isNL(k) ? "Dutch shops" : "Other European shops & brand stores") : "" };
+               groep: heeftLand ? (isNL(k) ? "Dutch shops" : "Other shops & brand stores") : "" };
     }),
     snel: nlWinkels.length ? [{ label: "Dutch shops only", waarden: nlWinkels }] : [],
     sel: function () { return state.winkels; }, zet: function (k) { state.winkels = k; },
