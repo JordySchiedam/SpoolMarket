@@ -1174,5 +1174,78 @@
     "_opmerking": "Officiële Sovol-webshop (Shopify, USD, excl. verkoopbelasting), alleen collectie sovol-filaments (12 producten). Verzendbeleid (sovol3d.com/policies/shipping-policy, 12 dec 2026) noemt geen bedragen en sluit Alaska, Hawaii, Guam en Puerto Rico uit; €/$9,99 is een schatting.",
     "collectie": "sovol-filaments",
     "merk": "Sovol"
+  },
+  "eryone": {
+    "levertijd": {
+      "dagen": [
+        3,
+        6
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "affiliate": false,
+    "auto_catalogus": true,
+    "categorie_extra": "filament",
+    "standaard_gewicht": 1000,
+    "max_paginas": 12,
+    "naam": "Eryone",
+    "methode": "shopify",
+    "url": "https://eryone3d.com",
+    "merk": "Eryone",
+    "collectie": "filament",
+    "land": "EU",
+    "verzending": 5.99,
+    "gratis_vanaf": null,
+    "titel_uitsluiten": "bundle|\\bpack\\b|\\bset\\b|sample|dryer|printer|resin|nozzle|feeder|box",
+    "_opmerking": "Officiële Eryone-webshop (Shopify, collectie filament). Verzendkosten niet gecontroleerd: €5,99 is een schatting (12 dec 2026)."
+  },
+  "recyclingfabrik": {
+    "levertijd": {
+      "dagen": [
+        3,
+        6
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "affiliate": false,
+    "auto_catalogus": true,
+    "categorie_extra": "filament",
+    "standaard_gewicht": 1000,
+    "max_paginas": 12,
+    "naam": "Recycling Fabrik",
+    "methode": "shopify",
+    "url": "https://www.recyclingfabrik.com",
+    "merk": "Recycling Fabrik",
+    "land": "DE",
+    "verzending": 5.9,
+    "gratis_vanaf": null,
+    "titel_uitsluiten": "super pack|\\bpack\\b|bundle|sample|probe|dryer|spool holder|filament ?box",
+    "_opmerking": "Officiële Recycling Fabrik-webshop (Shopify, EUR, Duitsland). Verzendkosten niet gecontroleerd: €5,90 is een schatting (12 dec 2026)."
+  },
+  "dasfilament": {
+    "levertijd": {
+      "dagen": [
+        3,
+        6
+      ],
+      "bron": "schatting"
+    },
+    "type": "catalogus",
+    "affiliate": false,
+    "auto_catalogus": true,
+    "categorie_extra": "filament",
+    "standaard_gewicht": 1000,
+    "max_paginas": 12,
+    "naam": "Das Filament",
+    "methode": "woo_store",
+    "url": "https://dasfilament.de",
+    "merk": "Das Filament",
+    "land": "DE",
+    "verzending": 5.9,
+    "gratis_vanaf": null,
+    "titel_uitsluiten": "sample|bundle|\\bpack\\b|resin|dryer|nozzle|\\b50 ?g\\b",
+    "_opmerking": "Officiële Das Filament-webshop (WooCommerce Store API, EUR, Duitsland). Verzendkosten niet gecontroleerd: €5,90 is een schatting (12 dec 2026)."
   }
 }
