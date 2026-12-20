@@ -616,7 +616,7 @@ function start(data) {
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function shopNaam(k) { var s = shops[k]; return ((s && s.name) || k) + (s && s.tax === "excl" ? " (excl. tax)" : ""); }
-  var AMAZON_TAG = "spoolmarket-21";
+  var AMAZON_TAG = "spoelprijs-21";
   function amazonZoek(p) { return "https://www.amazon.nl/s?k=" + encodeURIComponent(p.brand + " " + p.name + " " + (p.colorName || "") + " filament") + "&tag=" + AMAZON_TAG; }
   function amazonLink(p, kort) { return "";
     return '<a class="amz" href="' + esc(amazonZoek(p)) + '" target="_blank" rel="sponsored nofollow noopener">' + (kort ? "Op Amazon" : "Ook bekijken op Amazon.nl") + ' <span aria-hidden="true">→</span></a>' + (kort ? "" : '<span class="adinline">ad link</span>'); }
