@@ -378,7 +378,7 @@ footer .populair a { color: var(--muted); }
     <nav class="nav" aria-label="Main menu">
       <a href="#vergelijk">Compare</a>
       <a href="#hoe-het-werkt">How it works</a>
-      <a class="amznav" id="amznav" hidden href="https://www.amazon.nl/s?k=3d+printer+filament&amp;tag=spoelprijs-21" target="_blank" rel="sponsored nofollow noopener"><span class="mob-weg">Filament op </span>Amazon</a>
+      <a class="amznav" id="amznav" href="https://www.amazon.com/s?k=3d+printer+filament&amp;tag=spoelprijs-21" target="_blank" rel="sponsored nofollow noopener"><span class="mob-weg">Filament on </span>Amazon</a>
       <span class="live" id="live"><i></i><span>Updated</span></span>
     </nav>
   </div>
@@ -477,7 +477,7 @@ footer .populair a { color: var(--muted); }
   <div class="printkeuze" role="group" aria-label="Show price per"><span>Price per:</span>
     <button type="button" data-print="">kilo</button><button type="button" data-print="15" title="A Benchy boat of about 15 grams">Benchy 15 g</button><button type="button" data-print="50" title="A figurine of about 50 grams">Figurine 50 g</button><button type="button" data-print="300" title="A large model of about 300 grams">Large model 300 g</button>
   </div>
-  <div class="amzbalk" hidden><span>Liever bij Amazon bestellen? Daar staan ook vaak filamentaanbiedingen.</span><span><a id="amzbalk" href="https://www.amazon.nl/s?k=3d+printer+filament&amp;tag=spoelprijs-21" target="_blank" rel="sponsored nofollow noopener">Bekijk <span id="amzmat">filament</span> op Amazon.nl →</a> <small>ad link</small></span></div>
+  <div class="amzbalk"><span>Prefer to order from Amazon? You will often find filament deals there too.</span><span><a id="amzbalk" href="https://www.amazon.com/s?k=3d+printer+filament&amp;tag=spoelprijs-21" target="_blank" rel="sponsored nofollow noopener">View <span id="amzmat">filament</span> on Amazon →</a> <small>ad link</small></span></div>
   <div class="list" id="list"></div>
   <div class="more" id="more" hidden><button type="button" id="morebtn">Show more filaments</button></div>
   <section class="soon" id="soon" hidden>
@@ -595,7 +595,7 @@ var GOATCOUNTER = "spoolmarket";
 function start(data) {
   // Terugval-links als de prijzenmotor geen link meegeeft
   var SEARCH = {
-    amazon: "https://www.amazon.nl/s?k=", "3djake": "https://www.3djake.de/search?keywords=",
+    amazon: "https://www.amazon.com/s?k=", "3djake": "https://www.3djake.de/search?keywords=",
     fepshop: "https://www.fepshop.nl/zoeken?q=", "123-3d": "https://www.123-3d.nl/catalogsearch/result/?q=",
     proshop: "https://www.proshop.nl/?s=", makerpoint: "https://www.makerpoint.nl/nl-nl/search/?q="
   };
@@ -617,9 +617,9 @@ function start(data) {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function shopNaam(k) { var s = shops[k]; return ((s && s.name) || k) + (s && s.tax === "excl" ? " (excl. tax)" : ""); }
   var AMAZON_TAG = "spoelprijs-21";
-  function amazonZoek(p) { return "https://www.amazon.nl/s?k=" + encodeURIComponent(p.brand + " " + p.name + " " + (p.colorName || "") + " filament") + "&tag=" + AMAZON_TAG; }
+  function amazonZoek(p) { return "https://www.amazon.com/s?k=" + encodeURIComponent(p.brand + " " + p.name + " " + (p.colorName || "") + " filament") + "&tag=" + AMAZON_TAG; }
   function amazonLink(p, kort) { return "";
-    return '<a class="amz" href="' + esc(amazonZoek(p)) + '" target="_blank" rel="sponsored nofollow noopener">' + (kort ? "Op Amazon" : "Ook bekijken op Amazon.nl") + ' <span aria-hidden="true">→</span></a>' + (kort ? "" : '<span class="adinline">ad link</span>'); }
+    return '<a class="amz" href="' + esc(amazonZoek(p)) + '" target="_blank" rel="sponsored nofollow noopener">' + (kort ? "Op Amazon" : "Also view on Amazon") + ' <span aria-hidden="true">→</span></a>' + (kort ? "" : '<span class="adinline">ad link</span>'); }
   // België: eigen tarief per winkel (shops[k].be), be === null = levert niet naar België, geen be = zelfde als NL (niet nagekeken)
   // Verzending per bestemmingsland: shops[k].landen[CC] = tarief, null = levert niet, ontbrekend = zelfde als NL (schatting)
   function landTarief(shop) { var l = (shops[shop] || {}).landen; return l && state.land !== "NL" && state.land in l ? l[state.land] : undefined; }
@@ -1099,7 +1099,7 @@ function start(data) {
     });
     // Amazon-links volgen het gekozen materiaal (zoekpagina met onze partner-tag)
     var amzMat = ((state.matte ? "matte " : "") + (state.mat === "Alles" ? "" : state.mat)).trim();
-    var amzUrl = "https://www.amazon.nl/s?k=" + encodeURIComponent(((amzMat ? amzMat + " " : "") + "3d printer filament").trim()) + "&tag=" + AMAZON_TAG;
+    var amzUrl = "https://www.amazon.com/s?k=" + encodeURIComponent(((amzMat ? amzMat + " " : "") + "3d printer filament").trim()) + "&tag=" + AMAZON_TAG;
     $("amzbalk").href = amzUrl; $("amznav").href = amzUrl; $("amzmat").textContent = amzMat ? amzMat + "-filament" : "filament";
     $("titel").textContent = (state.mat === "Alles" ? (state.matte ? "Matte filaments" : "All filaments") : (state.matte ? "Matte " : "") + state.mat + " filament") + (state.kleur ? " · " + state.kleur.toLowerCase() : "") + (state.bundel ? " · bundles" : "");
     var nFav = Object.keys(FAV).length; $("favaantal").textContent = nFav ? "(" + nFav + ")" : "";
