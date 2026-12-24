@@ -45,7 +45,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "Prijzen bijgewerkt $(date +%F)"
-          git pull --rebase --autostash
+          git pull --rebase --autostash -X theirs
           git push
 
       # Afbeeldingen voor Instagram/Facebook (Engels). Aparte branch "social", elke dag overschreven.
